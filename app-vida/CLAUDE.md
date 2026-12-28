@@ -1,6 +1,6 @@
 # CLAUDE.md — Paula Life OS
 
-Instrucciones permanentes del proyecto. Se aplican a cualquier trabajo dentro de `APP VIDA/`.
+Instrucciones permanentes del proyecto. Se aplican a cualquier trabajo dentro de `app-vida/`.
 
 ## Qué es
 
@@ -48,7 +48,7 @@ Aplicación móvil personal (una sola usuaria: Paula) que integra agenda, entren
 ## Estructura prevista (a partir de la Fase 1)
 
 ```
-APP VIDA/
+app-vida/
 ├── CLAUDE.md
 ├── README.md
 ├── docs/                 # documentación y ADR

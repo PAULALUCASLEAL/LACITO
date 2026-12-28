@@ -16,7 +16,7 @@ Probabilidad e impacto: Alta / Media / Baja.
 | 8 | **Coste de IA imprevisible** | Baja | Medio | Límites en servidor; modelo configurable; contexto mínimo |
 | 9 | **Dependencia de proveedores durante años** (Expo, Supabase, proveedor de IA) | Media | Medio | Postgres estándar y exportable; dominio en TS puro; proveedor de IA aislado en una función |
 | 10 | **Mantenimiento a largo plazo.** Cada año hay que actualizar Expo/SDK y, en iOS, renovar la cuenta de desarrollador | Alta | Medio | Pocas dependencias; actualizaciones planificadas; pruebas automáticas que detecten roturas |
-| 11 | **Ruta con espacios (`APP VIDA`)** rompe herramientas de compilación nativas | Media | Medio | Renombrar a `app-vida` antes de la Fase 1 |
+| 11 | **Repositorio compartido** con otro proyecto sin relación (`NAVIDAD THC`) complica CI/CD y permisos | Baja | Bajo | CI limitado a la carpeta `app-vida`; valorar un repositorio propio. (El riesgo de la ruta con espacios quedó resuelto al renombrar la carpeta) |
 | 12 | **Recetas y pautas incompletas.** Guarniciones, salsas y varias cenas sin cantidades; RIR y descansos sin definir | Alta | Bajo | Redactar borradores marcados como propuesta y validarlos con Paula |
 | 13 | **Seguridad alimentaria** en recomendaciones de conservación | Baja | Alto | Reglas conservadoras tomadas de fuentes oficiales (AESAN, EFSA), citadas; nunca generadas por IA |
 | 14 | **Imágenes y vídeos** sin licencia | Media | Bajo | Fotos propias, ilustraciones creadas para el proyecto o enlaces externos; nada copiado |

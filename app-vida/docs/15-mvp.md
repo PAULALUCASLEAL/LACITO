@@ -75,4 +75,4 @@ En cuanto el MVP esté en uso, la siguiente entrega añade recetario con las rec
 
 ## Lo que necesito para construirlo
 
-Respuestas a las decisiones A3, A4, A9 y B3 (A1 y A2 resueltas: iPhone, con Mac) de [decisiones pendientes](14-decisiones-pendientes.md).
+Respuestas a las decisiones A3, A9 y B3 (A1, A2 y A4 resueltas) de [decisiones pendientes](14-decisiones-pendientes.md).

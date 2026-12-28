@@ -9,7 +9,7 @@ Ordenadas por urgencia. Cada una incluye mi recomendación; si no tienes prefere
 | A1 | ~~¿Qué teléfono usas?~~ | **Decidido: iPhone** | Implica cuenta de desarrollador de Apple (99 USD/año) para instalar de forma estable, distribución por TestFlight y Apple Health como integración de salud. La app sigue siendo compatible con Android por si cambias |
 | A2 | ~~¿Tienes acceso a un Mac?~~ | **Decidido: sí** | Se puede compilar y probar en local con Xcode y el simulador, además de en la nube con EAS |
 | A3 | **Estética** | Colores, tipografía, tono, referencias que te gusten | Lo definimos en la Fase 0.5. El ejemplo del año deportivo que enviaste se toma como referencia funcional |
-| A4 | **Nombre de la carpeta y repositorio** | Mantener `APP VIDA` · renombrar a `app-vida` · repositorio propio | Renombrar a `app-vida` (los espacios dan problemas al compilar). Un repositorio propio sería lo ideal |
+| A4 | ~~Nombre de la carpeta~~ | **Decidido: `app-vida`** | Renombrada. Sigue abierta, sin urgencia, la opción de un repositorio propio |
 | A5 | **Método de acceso** | Código por correo · Apple/Google · correo y contraseña | Código por correo + bloqueo biométrico opcional |
 | A6 | **Sincronización** | Motor propio · PowerSync | Motor propio ([ADR 0003](adr/0003-sincronizacion.md)) |
 | A7 | **Plan de Supabase al empezar** | Gratuito · Pro | Gratuito, con exportación y volcado periódico; revisar a los meses |
@@ -77,4 +77,4 @@ Ordenadas por urgencia. Cada una incluye mi recomendación; si no tienes prefere
 
 ## Lo mínimo para empezar
 
-A1 y A2 ya están resueltas (iPhone, con Mac). Quedan: **A3 (estética), A4 (carpeta), A9 (MVP) y B3 (muestra de tu historial)**. Con eso puedo comenzar la Fase 1 aplicando mis recomendaciones en el resto.
+A1, A2 y A4 ya están resueltas (iPhone, con Mac, carpeta `app-vida`). Quedan: **A3 (estética), A9 (MVP) y B3 (muestra de tu historial)**. Con eso puedo comenzar la Fase 1 aplicando mis recomendaciones en el resto.

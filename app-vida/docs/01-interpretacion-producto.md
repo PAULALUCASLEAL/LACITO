@@ -91,4 +91,4 @@ Cada punto incluye la interpretación que propongo. Los que necesitan respuesta 
 
 ### Sobre el repositorio
 
-23. **La carpeta se llama `APP VIDA` (con espacio).** Las rutas con espacios provocan fallos conocidos en herramientas de compilación de React Native (scripts de Xcode y Gradle). *Recomendación:* renombrarla a `app-vida` antes de empezar la Fase 1. Además, este repositorio contiene otro proyecto sin relación (`NAVIDAD THC`); un repositorio propio simplificaría CI/CD y permisos.
+23. **Carpeta y repositorio.** La carpeta se llamaba `APP VIDA`; se renombró a `app-vida` por decisión de Paula, porque las rutas con espacios provocan fallos en las herramientas de compilación nativas. Queda abierto que este repositorio contiene otro proyecto sin relación (`NAVIDAD THC`); un repositorio propio simplificaría CI/CD y permisos.
