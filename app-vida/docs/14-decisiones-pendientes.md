@@ -10,11 +10,11 @@ Ordenadas por urgencia. Cada una incluye mi recomendación; si no tienes prefere
 | A2 | ~~¿Tienes acceso a un Mac?~~ | **Decidido: sí** | Se puede compilar y probar en local con Xcode y el simulador, además de en la nube con EAS |
 | A3 | ~~Estética~~ | **Decidido** | Diseño aprobado el 2026-12-28: ver `16-sistema-de-diseno.md` |
 | A4 | ~~Nombre de la carpeta~~ | **Decidido: `app-vida`** | Renombrada. Sigue abierta, sin urgencia, la opción de un repositorio propio |
-| A5 | **Método de acceso** | Código por correo · Apple/Google · correo y contraseña | Código por correo + bloqueo biométrico opcional |
+| A5 | ~~Método de acceso~~ | **Decidido** | «Continuar con Apple» + código por correo; Face ID opcional para abrir la app |
 | A6 | **Sincronización** | Motor propio · PowerSync | Motor propio ([ADR 0003](adr/0003-sincronizacion.md)) |
 | A7 | **Plan de Supabase al empezar** | Gratuito · Pro | Gratuito, con exportación y volcado periódico; revisar a los meses |
 | A8 | **¿Apruebas el ajuste del roadmap?** | Agenda mínima en la Fase 1 · mantener el orden original | Aprobar el ajuste |
-| A9 | **¿Apruebas el MVP propuesto?** | Ver [MVP](15-mvp.md) | — |
+| A9 | ~~MVP~~ | **Decidido** | Primera versión: cuentas, colores, Hoy (tareas), Agenda con tipos de evento y Entreno. Comidas, Notas, Ahorros y Wishlist después |
 
 ## B · Necesarias para la Fase 2 (entrenamiento)
 
@@ -68,10 +68,10 @@ Ordenadas por urgencia. Cada una incluye mi recomendación; si no tienes prefere
 
 | # | Decisión | Cuándo |
 |---|----------|--------|
-| F1 | Integración con calendarios: ¿qué calendarios usas hoy? | Fase 5 / 10 |
-| F2 | Apple Health / Health Connect: ¿usas reloj o pulsera? | Fase 10 |
+| F1 | ~~¿Gratis o de pago?~~ | **Decidido** | Gratis al principio; el pago se decide cuando funcione |
+| F2 | ~~¿Cómo entra la gente?~~ | **Decidido** | Solo invitadas, por TestFlight |
 | F3 | Publicación en tiendas o uso privado | Fase 10 |
-| F4 | Nombre definitivo de la app | Con la estética |
+| F4 | ~~Asistente de IA~~ | **Decidido** | Fuera de la primera versión; se añade más adelante |
 | F5 | Finanzas personales como módulo | Tras la Fase 10 |
 | F6 | Idioma: solo español o preparada para más | Recomiendo solo español, con textos centralizados |
 
