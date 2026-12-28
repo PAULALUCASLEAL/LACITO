@@ -4,7 +4,7 @@ Instrucciones permanentes del proyecto. Se aplican a cualquier trabajo dentro de
 
 ## Qué es
 
-Aplicación móvil personal (una sola usuaria: Paula) que integra agenda, entrenamiento, nutrición, cocina, objetivos y hábitos. Offline-first, pensada para usarse durante años sin perder historial. Documentación completa en `docs/`.
+Aplicación móvil para varias personas (ADR 0008; Paula es la primera usuaria y quien decide el producto), cada una con su cuenta y su configuración, que integra agenda, entrenamiento, nutrición, cocina, objetivos y hábitos. Offline-first, pensada para usarse durante años sin perder historial. Documentación completa en `docs/`.
 
 ## Estado y forma de trabajar
 
@@ -26,7 +26,7 @@ Aplicación móvil personal (una sola usuaria: Paula) que integra agenda, entren
 7. **Motivación positiva.** No penalizar descansos, no fomentar rachas compulsivas, no pedir «compensar» pasos.
 8. **Sin diagnósticos médicos.** Los hitos y recomendaciones son orientativos.
 9. **Valores nutricionales con fuente.** Proceden de bases de datos de composición (USDA FoodData Central, BEDCA…), con su origen guardado. Un modelo de lenguaje nunca es la única fuente. Las estimaciones se etiquetan como tales.
-10. **Preferencias de Paula** (ver `docs/anexos/datos-iniciales.md`): sin avena, plátano, yogur, tortilla de patatas ni legumbres distintas de lentejas, lentejas rojas y garbanzos; sin correr, sin sentadilla convencional, sin trabajo específico de gemelos; meriendas siempre opcionales; abdominales cortos.
+10. **Preferencias de Paula** (datos de su cuenta, no reglas para las demás; ver `docs/anexos/datos-iniciales.md`): sin avena, plátano, yogur, tortilla de patatas ni legumbres distintas de lentejas, lentejas rojas y garbanzos; sin correr, sin sentadilla convencional, sin trabajo específico de gemelos; meriendas siempre opcionales; abdominales cortos.
 11. **Menos pulsaciones.** Registrar algo debe ser más rápido que no usar la app. Uso a una mano, cómodo en el gimnasio y en la cocina.
 
 ## Reglas técnicas

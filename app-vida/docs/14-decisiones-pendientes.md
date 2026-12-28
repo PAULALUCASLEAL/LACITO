@@ -78,3 +78,14 @@ Ordenadas por urgencia. Cada una incluye mi recomendación; si no tienes prefere
 ## Lo mínimo para empezar
 
 A1, A2 y A4 ya están resueltas (iPhone, con Mac, carpeta `app-vida`). Quedan: **A3 (estética), A9 (MVP) y B3 (muestra de tu historial)**. Con eso puedo comenzar la Fase 1 aplicando mis recomendaciones en el resto.
+
+## Decisiones nuevas tras pasar a app para varias personas (ADR 0008)
+
+| N.º | Decisión | Opciones | Recomendación |
+|---|---|---|---|
+| F1 | **¿Gratis o de pago?** | Gratis · suscripción · pago único | Gratis al principio con pocas personas invitadas; decidir el pago cuando funcione |
+| F2 | **¿Cómo entra la gente?** | Solo invitadas (TestFlight) · abierta en la App Store | Empezar con invitadas por TestFlight |
+| F3 | **Cuenta de desarrolladora de Apple** (99 USD al año) | A tu nombre · de empresa | A tu nombre para empezar |
+| F4 | **Asistente de IA para todas** | Incluido con límite de uso · solo de pago · desactivado al inicio | Límite de uso por persona |
+| F5 | **Nombre definitivo e icono** | «bloom.» u otro | Comprobar disponibilidad antes de decidir |
+| F6 | **Idiomas** | Solo español · español e inglés | Solo español al inicio, preparado para traducir |

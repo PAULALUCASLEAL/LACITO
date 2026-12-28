@@ -15,6 +15,7 @@ Todos los ADR iniciales están en estado **Propuesta** hasta que Paula revise la
 | [0005](0005-motor-de-propuestas.md) | Motor único de propuestas con vista previa y confirmación | Propuesta |
 | [0006](0006-versionado-e-instantaneas.md) | Versionado de rutinas y recetas; instantáneas en el historial | Propuesta |
 | [0007](0007-fuentes-nutricionales.md) | Datos nutricionales curados con fuente explícita | Propuesta |
+| [0008](0008-app-multiusuaria.md) | La app pasa de una sola usuaria a varias personas | Aceptada |
 
 ## Plantilla
 
