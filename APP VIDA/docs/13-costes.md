@@ -36,7 +36,7 @@
 
 ### Recomendación
 
-Empezar en el escenario **A o B** durante el desarrollo y los primeros meses de uso, con la exportación propia y un volcado periódico como red de seguridad. Pasar a **C** cuando el historial acumulado justifique pagar por copias gestionadas, o cuando se active el asistente.
+Paula usa **iPhone**, así que el punto de partida es el escenario **B** (~99 USD/año). Mantenerlo durante el desarrollo y los primeros meses de uso, con la exportación propia y un volcado periódico como red de seguridad. Pasar a **C** cuando el historial acumulado justifique pagar por copias gestionadas, o cuando se active el asistente.
 
 ## Costes no monetarios
 

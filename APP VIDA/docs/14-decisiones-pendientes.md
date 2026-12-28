@@ -6,7 +6,7 @@ Ordenadas por urgencia. Cada una incluye mi recomendación; si no tienes prefere
 
 | # | Decisión | Opciones | Recomendación |
 |---|----------|----------|---------------|
-| A1 | **¿Qué teléfono usas?** | iPhone · Android · ambos | — (necesito el dato). Determina costes, distribución e integración de salud |
+| A1 | ~~¿Qué teléfono usas?~~ | **Decidido: iPhone** | Implica cuenta de desarrollador de Apple (99 USD/año) para instalar de forma estable, distribución por TestFlight y Apple Health como integración de salud. La app sigue siendo compatible con Android por si cambias |
 | A2 | **¿Tienes acceso a un Mac?** *(solo si iPhone)* | Sí · No | Sin Mac se puede compilar en la nube con EAS |
 | A3 | **Estética** | Colores, tipografía, tono, referencias que te gusten | Lo definimos en la Fase 0.5. El ejemplo del año deportivo que enviaste se toma como referencia funcional |
 | A4 | **Nombre de la carpeta y repositorio** | Mantener `APP VIDA` · renombrar a `app-vida` · repositorio propio | Renombrar a `app-vida` (los espacios dan problemas al compilar). Un repositorio propio sería lo ideal |
@@ -77,4 +77,4 @@ Ordenadas por urgencia. Cada una incluye mi recomendación; si no tienes prefere
 
 ## Lo mínimo para empezar
 
-Si solo respondes a unas pocas: **A1 (teléfono), A3 (estética), A4 (carpeta), A9 (MVP) y B3 (muestra de tu historial)**. Con eso puedo comenzar la Fase 1 aplicando mis recomendaciones en el resto.
+A1 ya está resuelta (iPhone). Quedan: **A2 (Mac), A3 (estética), A4 (carpeta), A9 (MVP) y B3 (muestra de tu historial)**. Con eso puedo comenzar la Fase 1 aplicando mis recomendaciones en el resto.
