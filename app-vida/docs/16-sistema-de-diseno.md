@@ -22,47 +22,52 @@ Cinco pestañas: **Hoy · Agenda · Entreno · Comidas · Mi vida** (sustituye a
 
 Los datos de dinero son sensibles: mismas reglas que el resto (RLS, nunca a un proveedor de IA sin confirmación).
 
-## Estilo elegido por Paula como dirección: «Notas»
+## Diseño definitivo (aprobado por Paula el 2026-12-28)
 
-Referencias: 12 capturas de Notas y Recordatorios de Apple «aesthetic». PDF con todos los estilos: `bloom-estilos.pdf`.
+Prototipo navegable y PDF `bloom-estilos.pdf`; imágenes en `pantallas/`. Referencia de origen: notas de Apple.
 
-- Letra redondeada del sistema (SF Pro Rounded), títulos en minúscula y negrita con barra gris a la izquierda.
-- Barra de emojis bajo cada título (rosa `#FBE1E5`) y cabeceras de sección en barra gris `#EDEDEF` con letra monoespaciada en minúscula.
-- Listas sin líneas, círculos finos; hecho = círculo rosa `#E9A9B5` con check blanco.
-- «Mi vida» como rejilla de fichas tipo Recordatorios (emoji, contador, nombre).
-- Fondo blanco `#FFFFFF`, tinta `#2B2B2D`, secundario `#8A8A8E`, acento texto `#C7798A`. Oscuro: negro `#000000`, barras `#2C2C2E`, tinta `#F2F2F7`.
-- Emojis de Apple activados; Paula los elige.
-- Revisión posterior de Paula: solo versión blanca; paleta limitada a gris `#F0F0F2`, rosa muy pastel `#FBE9EC` y amarillo muy pastel `#FBF5DD`; hecho = círculo rosa `#F8D5DB`; sin fichas grandes de color en «Mi vida» (lista normal); barra inferior en píldora solo con texto, sin iconos; letra del sistema sin redondear. Figura corporal en Entreno: probada y descartada por Paula.
-- Colores configurables por cada persona (petición de Paula): pantalla «Colores» con combinaciones ya hechas, claras (Rosa y mantequilla —la de Paula—, Lavanda y niebla, Salvia y arena, Cielo y melocotón, Coral y crema, Menta y lila, Arena y cacao, Marino y hueso, Burdeos y rosa, Grafito) y oscuras (Rojo y negro, Negro y oro, Medianoche, Bosque, Carbón y naranja, Negro puro), más «Color propio». Se cambia en cualquier momento. Implica que el tema es un dato de preferencias de usuaria (`user_settings.theme`), no un valor fijo del código.
-- Nombres neutros y generales en toda la app (sin «My little…», «Mi libretita», etc.): Hoy · Agenda · Entreno · Comidas · Más; Notas, Objetivos, Hábitos, Ahorros y gastos, Wishlist, Recetas, Menú semanal, Lista de la compra.
-- Agenda: tipos de evento ya configurados, cada uno con letra y color fijos (Trabajo T, Clase C, Examen E, Médico M, Fiesta F, Viaje V, Cita Q, Otro +). Al crear un evento se elige el tipo y aparecen solo sus campos (p. ej. Examen: fecha, hora, asignatura, aula, aviso; Médico: consulta, centro, aviso; Viaje: salida, vuelta, destino). El color del tipo se cambia con un toque entre 7 muestras. Tablas previstas: `event_types` (name, letter, color, fields) y `events.type_id`.
-- Nota de alcance: «cada persona» apunta a varias usuarias; el planteamiento inicial era una sola. Pendiente de confirmar con Paula (afecta a registro, onboarding y publicación).
-- Tono objetivo (petición de Paula): sin frases explicativas ni motivacionales en pantalla; solo datos (nombre, hora, duración, cifras). Entreno muestra la semana día a día y cada entreno hecho queda con su tic; la sesión activa solo enseña ejercicio, series y una línea de referencia (anterior, récord, objetivo).
-- Última revisión de Paula: tamaños más compactos (título 26, texto 15); agenda semanal con bloques translúcidos y filo de color; acabado sobrio «de lujo»: botón principal y día seleccionado en negro tinta `#1C1C1E`, más aire, sin barra de emojis. En la maqueta los emojis están desactivados porque fuera de Apple no se ven como los de iPhone; en la app real serían los nativos y Paula decide si se usan.
+**Carácter.** Sobrio y caro: mucho blanco, texto y cifras, casi sin adornos. Todo objetivo: sin frases explicativas ni motivacionales, sin emojis en la interfaz (el contenido que escribe cada persona puede llevarlos).
 
-## Los 5 diseños anteriores (descartados salvo que Paula diga lo contrario)
+**Tipografía.** Fuente del sistema (SF Pro en iOS). Título 26 negrita con barra gris a la izquierda; texto 15; secundario 12–13; cabeceras de sección en monoespaciada 13 sobre barra gris; cifras tabulares.
 
-Mismas pantallas y comportamiento; cambia el carácter.
+**Color base (tema claro).** Fondo `#FFFFFF`, superficie `#F0F0F2`, línea `#ECECEE`, tinta `#1C1C1E`, secundario `#8A8A8E`, gris de apoyo `#C8C8CD`. Botón principal y día seleccionado en tinta sobre blanco.
 
-| # | Nombre | Carácter | Fondo | Selección | Botón | Acento | Forma |
-|---|---|---|---|---|---|---|---|
-| 1 | Bloom diary | El manual de Paula, afinado | `#FAF9F6` | `#EBCDD3` | `#EBCDD3` / tinta | `#815060` | radios 14–18, círculos |
-| 2 | iPhone | Tal cual una app de Apple: listas agrupadas blancas sobre gris, título 34, casi sin color | `#F2F2F7` | `#E3E3E8` | `#1C1C1E` / blanco | `#007AFF` (solo enlaces) | radios 12–14, checks negros |
-| 3 | Paper | Estilo Notion: blanco, serifa, tinta | `#FFFFFF` | `#EFEDE9` | `#252525` / blanco | `#252525` | radios 6–8, casillas cuadradas |
-| 4 | Aesthetic | Beige de un solo tono, títulos en cursiva y minúscula | `#F5F1EA` | `#E6DED2` | contorno `#3B3530` | `#3B3530` | botón píldora con contorno |
-| 5 | Color pop | Cada fila es una ficha pastel, letra redondeada gruesa | `#FFFDF9` | `#F6C9D3` | `#F2A9B9` / tinta | `#B0566B` | radios 18–22 |
+**Temas elegibles por cada persona** (preferencia de cuenta, cambiable en cualquier momento). Cada tema define: acento suave, acento fuerte, segundo suave, segundo fuerte, color de enlace y, en los oscuros, fondo, superficie, línea y botón.
 
-En los diseños 2, 3 y 4 las categorías se dibujan en tonos neutros (sin color).
+| Tema | Acento suave | Acento fuerte | Segundo suave | Segundo fuerte | Enlace | Fondo |
+|---|---|---|---|---|---|---|
+| Rosa y mantequilla (Paula) | `#FBE9EC` | `#EBA9B7` | `#FBF5DD` | `#EBD58A` | `#B5788A` | blanco |
+| Lavanda y niebla | `#EEEAF8` | `#B9ACE0` | `#E8EEF6` | `#A9BEDD` | `#7E6FB0` | blanco |
+| Salvia y arena | `#E8EFE6` | `#A9C2A3` | `#F4EEE2` | `#D9C39A` | `#6F8A69` | blanco |
+| Cielo y melocotón | `#E6F0F8` | `#9CC0DE` | `#FBEADF` | `#EDB995` | `#5F8DB3` | blanco |
+| Coral y crema | `#FCE6E1` | `#F0998A` | `#FBF3E2` | `#E8CF9A` | `#C96A5A` | blanco |
+| Menta y lila | `#E2F3EE` | `#8FCDB9` | `#EEE8F7` | `#BBA9E0` | `#4E9C86` | blanco |
+| Arena y cacao | `#F3EBDF` | `#C9A77E` | `#EFE6E1` | `#B08D7A` | `#8A6748` | blanco |
+| Marino y hueso | `#E3E8F2` | `#3B4F7A` | `#F3EFE6` | `#C9BFA6` | `#2F426B` | blanco |
+| Burdeos y rosa | `#F6E3E6` | `#8C2F45` | `#FBEFEF` | `#E0A9B3` | `#8C2F45` | blanco |
+| Grafito | `#ECECEE` | `#A8A8AE` | `#F4F4F5` | `#C9C9CE` | `#6B6B70` | blanco |
+| Rojo y negro | `#3A1216` | `#E5383B` | `#2A2A2D` | `#B0B0B5` | `#FF5A5F` | `#0E0E0F` |
+| Negro y oro | `#2E2710` | `#D4AF37` | `#242424` | `#8A8A8A` | `#E3C155` | `#0C0C0C` |
+| Medianoche | `#1B2A52` | `#5B8DEF` | `#1F2740` | `#8FA3C8` | `#7FA6F5` | `#0D1320` |
+| Bosque | `#1E3A2C` | `#4FAE7E` | `#2A2A1F` | `#C9B36A` | `#6FC79A` | `#0F1512` |
+| Carbón y naranja | `#3A2412` | `#FF7A1A` | `#262626` | `#9A9A9A` | `#FF9547` | `#121212` |
+| Negro puro | `#2A2A2A` | `#FFFFFF` | `#1E1E1E` | `#8E8E93` | `#FFFFFF` | `#000000` |
 
-## Tokens comunes
+Además «Color propio» (selector libre; pendiente de diseñar). Los contrastes de cada tema se comprobarán contra WCAG AA al implementarlos; los valores pueden ajustarse por ese motivo.
 
-- Tinta `#252525`, texto secundario `#6B645F`, línea `#E4DFD8`, superficie `#F0EDE7`, check hecho `#C5CEB7` con borde `#7E8E6C`.
-- Oscuro: fondo `#1E1C1B`, superficie `#2B2826`, tinta `#F4F1EC`, secundario `#B8B0A9`, línea `#3A3633`.
-- Colores de categoría (un único significado en toda la app): Glúteo `#C79DA6`, Pierna `#EBCDD3`, Superior `#A9C3D6`, Cardio `#A8B894`, Movilidad `#E2CF8F`, Clases y estudio `#B9CEDD`, Trabajo `#B9ADA3`, Comidas `#B7C4A3`, Cocina `#E9D9A0`. El color nunca es la única señal.
-- Tipografía: SF Pro del sistema con Dynamic Type. Título 31/bold, sección 20/bold, fila 16/semibold, cuerpo 16–17, metadatos 13 con cifras tabulares.
-- Espaciado 4 · 8 · 12 · 16 · 24 · 32. Área táctil mínima 44 pt.
-- Iconos: SF Symbols en la app. Emojis: nativos de Apple, opcionales y elegidos por Paula por nota, hábito y categoría (en el prototipo van apagados porque cada dispositivo pinta los suyos).
-- Fotos: solo de Paula o con derechos comprobados; en el prototipo son huecos «Tu foto».
+**Navegación.** Pestañas Hoy · Agenda · Entreno · Comidas · Más, en barra inferior de píldora solo con texto. Arriba, botones redondos de volver, compartir y más. Nombres neutros: Notas, Objetivos, Hábitos, Ahorros y gastos, Wishlist, Recetas, Menú semanal, Lista de la compra.
+
+**Listas.** Sin tarjetas ni fichas grandes de color. Filas sin líneas, círculo fino a la izquierda; hecho = círculo relleno del acento suave con borde del acento fuerte y tic. Dato secundario a la derecha.
+
+**Entreno.** La pantalla principal es la semana (lunes a domingo) con el entreno de cada día, su duración y un tic al completarlo, más el contador «n de m». La sesión activa muestra solo ejercicio, series (kg, reps, RIR, hecho), una línea de referencia (anterior, récord, objetivo) y la barra de descanso. Sin figura corporal (probada y descartada).
+
+**Agenda.** Día, semana y mes. Semana con bloques translúcidos y filo de color. Tipos de evento ya configurados con letra y color fijos (Trabajo T, Clase C, Examen E, Médico M, Fiesta F, Viaje V, Cita Q, Otro +); al crear un evento se elige el tipo y aparecen solo sus campos; el color se cambia entre siete muestras.
+
+**Pendiente de detalle:** selector de «Color propio», letra del tipo dentro de los bloques semanales, recuadros de foto del recetario (Paula no ha dicho si los quiere), nombre e icono definitivos.
+
+## Diseños descartados
+
+Bloom diary, iPhone, Paper, Aesthetic, Color pop y las versiones anteriores de «Notas» (con emojis, fichas de color, verde y azul). Siguen en el prototipo solo como historial.
 
 ## Componentes
 

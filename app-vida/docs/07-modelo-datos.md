@@ -166,6 +166,26 @@ Las repeticiones no se materializan indefinidamente: se generan en una ventana m
 | `habit_logs` | `habit_id`, `local_date`, `status` (`done`/`skipped`/`not_applicable`), `value` |
 | `achievements` | `kind`, `title`, `achieved_on`, `evidence_type`, `evidence_id` — siempre con evidencia real |
 
+### Notas, dinero, wishlist y enlaces (añadido con el diseño)
+
+| Tabla | Campos clave | Notas |
+|-------|--------------|-------|
+| `note_folders` | `name`, `position` | |
+| `notes` | `folder_id`, `title`, `pinned`, `archived` | |
+| `note_blocks` | `note_id`, `position`, `kind` (`text`/`heading`/`check`/`link`), `text`, `checked` | Contenido por bloques, como en Notas |
+| `note_tags` | `note_id`, `tag` | |
+| `task_notes` | `task_id`, `body` | Las subtareas son `tasks` con `parent_id` |
+| `links` | `owner_type`, `owner_id`, `url`, `title`, `source`, `image_path` | Polimórfica: nota, tarea, deseo, receta |
+| `expense_categories` | `name`, `color_token`, `position` | |
+| `budgets` | `month`, `amount_cents`, `currency` | |
+| `expenses` | `local_date`, `amount_cents`, `currency`, `category_id`, `note` | Apuntado a mano; sin conexión bancaria |
+| `savings_goals` | `name`, `target_cents`, `target_date` | |
+| `savings_entries` | `goal_id`, `local_date`, `amount_cents` | |
+| `wishlist_items` | `name`, `price_cents`, `currency`, `priority`, `savings_goal_id`, `purchased_at` | |
+| `event_types` | `name`, `letter`, `color_token`, `fields_json`, `position`, `is_default` | Tipos de evento configurables; `calendar_events.type_id` los referencia |
+
+Cambios en tablas existentes: `tasks.parent_id`; `calendar_events.type_id` y `details_json` (campos propios del tipo); `user_preferences` guarda `theme` (id de tema o colores propios) y `enabled_modules`. El dinero se guarda en céntimos enteros. Los datos de dinero son sensibles: RLS y nunca a un proveedor de IA sin confirmación.
+
 ### Sistema
 
 | Tabla | Campos clave | Notas |

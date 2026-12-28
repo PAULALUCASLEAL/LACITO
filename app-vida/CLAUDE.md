@@ -9,8 +9,8 @@ Aplicación móvil para varias personas (ADR 0008; Paula es la primera usuaria y
 ## Estado y forma de trabajar
 
 - El proyecto avanza **por fases** (`docs/10-roadmap.md`). No adelantar trabajo de fases posteriores.
-- **Fase actual: 0 (análisis).** No escribir código de aplicación hasta que Paula apruebe la arquitectura y se defina la estética.
-- La **estética no está decidida**. No fijar colores, tipografías ni identidad visual por cuenta propia; usar tokens de diseño neutros y sustituibles.
+- **Fase actual: 0 (análisis).** Diseño aprobado; no escribir código de aplicación hasta que Paula apruebe la arquitectura.
+- La **estética está decidida** (ver «Interfaz»). Nombre e icono siguen pendientes de su aprobación.
 - Toda decisión arquitectónica relevante se registra como ADR en `docs/adr/`. Si se cambia una decisión, se crea un ADR nuevo que sustituye al anterior; no se reescribe el antiguo.
 - Mantener `docs/` al día cuando cambie el comportamiento, el modelo de datos o el alcance.
 - Idioma: documentación e interfaz en **español**. Código (identificadores, nombres de tablas, commits) en **inglés**.
@@ -67,9 +67,12 @@ app-vida/
 
 Se documentarán aquí cuando exista el proyecto (instalación, arranque, lint, tipos, pruebas, migraciones, compilación).
 
-## Interfaz (actualizado tras el manual «bloom.»)
+## Interfaz (diseño aprobado por Paula el 2026-12-28)
 
-- Fuente de verdad visual: `docs/16-sistema-de-diseno.md`. Dirección elegida por Paula: estilo «Notas» en blanco, solo gris, rosa muy pastel y amarillo muy pastel, con emojis; sin fichas grandes de color. Pendiente de su aprobación final antes de implementar pantallas.
-- Pestañas: Hoy · Agenda · Entreno · Comidas · Más. Nombres neutros, sin frases en pantalla; colores elegibles por cada usuaria; sin emojis en la maqueta.
-- Módulos añadidos: Mi libretita, tareas con subtareas y notas, Ahorros y gastos, Wishlist, enlaces (también de TikTok).
-- Aire de iPhone nativo y tono humano: listas antes que tarjetas, un botón principal por pantalla, SF Pro, SF Symbols, emojis de Apple opcionales.
+- Fuente de verdad visual: `docs/16-sistema-de-diseno.md`. No cambiar el aspecto sin su aprobación.
+- Pestañas: Hoy · Agenda · Entreno · Comidas · Más. Nombres neutros.
+- Sobrio: blanco, texto y cifras; listas en lugar de tarjetas; un botón principal por pantalla; fuente del sistema.
+- Texto objetivo: sin frases explicativas ni motivacionales, sin emojis en la interfaz.
+- Los colores son un tema que elige cada persona (16 combinaciones más color propio); ningún color de marca va fijo en los componentes, solo tokens.
+- Entreno gira en torno a la semana con tic por entreno hecho. Agenda con tipos de evento configurados (letra y color).
+- Módulos añadidos al brief: Notas, tareas con subtareas y notas, Ahorros y gastos, Wishlist, enlaces (también de TikTok).

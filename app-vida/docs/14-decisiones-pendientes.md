@@ -8,7 +8,7 @@ Ordenadas por urgencia. Cada una incluye mi recomendación; si no tienes prefere
 |---|----------|----------|---------------|
 | A1 | ~~¿Qué teléfono usas?~~ | **Decidido: iPhone** | Implica cuenta de desarrollador de Apple (99 USD/año) para instalar de forma estable, distribución por TestFlight y Apple Health como integración de salud. La app sigue siendo compatible con Android por si cambias |
 | A2 | ~~¿Tienes acceso a un Mac?~~ | **Decidido: sí** | Se puede compilar y probar en local con Xcode y el simulador, además de en la nube con EAS |
-| A3 | **Estética** | Colores, tipografía, tono, referencias que te gusten | Manual «bloom.» recibido. Hay 5 diseños propuestos en el prototipo (ver `16-sistema-de-diseno.md`): **falta que elijas uno** |
+| A3 | ~~Estética~~ | **Decidido** | Diseño aprobado el 2026-12-28: ver `16-sistema-de-diseno.md` |
 | A4 | ~~Nombre de la carpeta~~ | **Decidido: `app-vida`** | Renombrada. Sigue abierta, sin urgencia, la opción de un repositorio propio |
 | A5 | **Método de acceso** | Código por correo · Apple/Google · correo y contraseña | Código por correo + bloqueo biométrico opcional |
 | A6 | **Sincronización** | Motor propio · PowerSync | Motor propio ([ADR 0003](adr/0003-sincronizacion.md)) |
