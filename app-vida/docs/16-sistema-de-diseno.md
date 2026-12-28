@@ -22,7 +22,18 @@ Cinco pestañas: **Hoy · Agenda · Entreno · Comidas · Mi vida** (sustituye a
 
 Los datos de dinero son sensibles: mismas reglas que el resto (RLS, nunca a un proveedor de IA sin confirmación).
 
-## Los 5 diseños propuestos
+## Estilo elegido por Paula como dirección: «Notas»
+
+Referencias: 12 capturas de Notas y Recordatorios de Apple «aesthetic». PDF con todos los estilos: `bloom-estilos.pdf`.
+
+- Letra redondeada del sistema (SF Pro Rounded), títulos en minúscula y negrita con barra gris a la izquierda.
+- Barra de emojis bajo cada título (rosa `#FBE1E5`) y cabeceras de sección en barra gris `#EDEDEF` con letra monoespaciada en minúscula.
+- Listas sin líneas, círculos finos; hecho = círculo rosa `#E9A9B5` con check blanco.
+- «Mi vida» como rejilla de fichas tipo Recordatorios (emoji, contador, nombre).
+- Fondo blanco `#FFFFFF`, tinta `#2B2B2D`, secundario `#8A8A8E`, acento texto `#C7798A`. Oscuro: negro `#000000`, barras `#2C2C2E`, tinta `#F2F2F7`.
+- Emojis de Apple activados; Paula los elige.
+
+## Los 5 diseños anteriores (descartados salvo que Paula diga lo contrario)
 
 Mismas pantallas y comportamiento; cambia el carácter.
 
