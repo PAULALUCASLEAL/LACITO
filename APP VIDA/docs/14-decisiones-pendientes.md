@@ -1,0 +1,80 @@
+# 14. Decisiones que necesito que tomes
+
+Ordenadas por urgencia. Cada una incluye mi recomendación; si no tienes preferencia, se aplica.
+
+## A · Bloquean el inicio de la Fase 1
+
+| # | Decisión | Opciones | Recomendación |
+|---|----------|----------|---------------|
+| A1 | **¿Qué teléfono usas?** | iPhone · Android · ambos | — (necesito el dato). Determina costes, distribución e integración de salud |
+| A2 | **¿Tienes acceso a un Mac?** *(solo si iPhone)* | Sí · No | Sin Mac se puede compilar en la nube con EAS |
+| A3 | **Estética** | Colores, tipografía, tono, referencias que te gusten | Lo definimos en la Fase 0.5. El ejemplo del año deportivo que enviaste se toma como referencia funcional |
+| A4 | **Nombre de la carpeta y repositorio** | Mantener `APP VIDA` · renombrar a `app-vida` · repositorio propio | Renombrar a `app-vida` (los espacios dan problemas al compilar). Un repositorio propio sería lo ideal |
+| A5 | **Método de acceso** | Código por correo · Apple/Google · correo y contraseña | Código por correo + bloqueo biométrico opcional |
+| A6 | **Sincronización** | Motor propio · PowerSync | Motor propio ([ADR 0003](adr/0003-sincronizacion.md)) |
+| A7 | **Plan de Supabase al empezar** | Gratuito · Pro | Gratuito, con exportación y volcado periódico; revisar a los meses |
+| A8 | **¿Apruebas el ajuste del roadmap?** | Agenda mínima en la Fase 1 · mantener el orden original | Aprobar el ajuste |
+| A9 | **¿Apruebas el MVP propuesto?** | Ver [MVP](15-mvp.md) | — |
+
+## B · Necesarias para la Fase 2 (entrenamiento)
+
+| # | Decisión | Recomendación |
+|---|----------|---------------|
+| B1 | **RIR objetivo y descansos por ejercicio.** No los indicaste | Valores por defecto editables: RIR 1-3; 2-3 min en ejercicios principales, 60-90 s en accesorios |
+| B2 | **Incrementos de carga** disponibles en tu gimnasio (discos pequeños, saltos de las máquinas) | Indicarlos por ejercicio al usarlo por primera vez |
+| B3 | **Formato de tu historial de 5 años.** ¿Dónde está y cómo es (app, notas, Excel, fotos)? | Enviarme una muestra para diseñar el importador a medida |
+| B4 | **Categorías del año deportivo.** Tu ejemplo usa Pierna, Glúteo, Superior, Cardio, Descanso | Mantener esas cinco; añadir Movilidad y Calistenia como opcionales. ¿Cómo quieres ver un día con dos actividades? |
+| B5 | **Imágenes y vídeos de ejercicios** | Ilustraciones sencillas creadas para la app + enlace opcional a un vídeo que elijas tú; fotos propias si quieres |
+| B6 | **Asistencia en fondos:** ¿máquina asistida (kilos), gomas o ambas? | Registrar ambas |
+| B7 | **Natación:** longitud de tu piscina | Guardarla en el perfil |
+
+## C · Necesarias para las Fases 3-5 (alimentación y cocina)
+
+| # | Decisión | Recomendación |
+|---|----------|---------------|
+| C1 | **¿Garbanzos solos**, o únicamente combinados con lentejas? | Solo combinados, hasta que indiques lo contrario |
+| C2 | **Otras restricciones:** alergias, intolerancias, alimentos que te sientan mal | Necesito el dato; no lo supongo |
+| C3 | **Recetas incompletas** (guarniciones, salsas, varias cenas) | Las redacto como borradores marcados «propuesta» y tú las validas o corriges |
+| C4 | **«Cereales integrales sin avena»:** ¿qué producto concreto? | Indicar uno o dos |
+| C5 | **Verduras genéricas** («200 g de verduras»): ¿cuáles sueles usar? | Lista corta de favoritas para concretar al planificar |
+| C6 | **Frutas que te gustan** (solo sé que el plátano no) | Lista corta |
+| C7 | **Equipo de cocina:** horno, air fryer, microondas, batidora, olla rápida, congelador | Necesito el dato para tiempos y plan de cocina |
+| C8 | **¿Para cuántas personas cocinas?** | Asumo solo para ti salvo que digas otra cosa |
+| C9 | **Fotos de recetas** | Tus propias fotos al cocinar; mientras tanto, una ilustración por categoría |
+| C10 | **Horario habitual de comidas y de sueño** | Para valores por defecto del planificador |
+| C11 | **Día y lugar de la compra habitual** | Para formatos de compra y recordatorios |
+| C12 | **Tolerancia digestiva antes de entrenar** (café con leche, crema de cacahuete, tiempo mínimo tras comer) | Preguntarlo la primera vez que uses el selector de preentreno |
+
+## D · Necesarias para la Fase 8 (inteligencia)
+
+| # | Decisión | Recomendación |
+|---|----------|---------------|
+| D1 | **¿Quieres asistente con IA en la nube?** Implica enviar parte de tus datos a un proveedor | Sí, con consentimiento por categorías; recuperación y ciclo excluidos por defecto |
+| D2 | **Tope mensual de gasto en IA** | Empezar con un tope bajo y ajustarlo con uso real |
+| D3 | **¿Guardar el historial de conversaciones?** | Solo en el teléfono |
+| D4 | **Entrada por voz** | Usar el dictado del teclado del sistema (sin desarrollo adicional) |
+
+## E · Privacidad y datos
+
+| # | Decisión | Recomendación |
+|---|----------|---------------|
+| E1 | **Fotos de progreso:** ¿solo en el teléfono o también en la nube? | Solo en el teléfono, incluidas en la exportación |
+| E2 | **Ciclo menstrual:** si lo activas, ¿se sincroniza? | Tu elección al activarlo; por defecto desactivado |
+| E3 | **Bloqueo de la app** con biometría | Opcional; recomendado para las secciones sensibles |
+| E4 | **Informes de fallos a un servicio externo** | No; registro local exportable |
+| E5 | **Frecuencia del recordatorio de exportación** | Mensual |
+
+## F · Pueden esperar
+
+| # | Decisión | Cuándo |
+|---|----------|--------|
+| F1 | Integración con calendarios: ¿qué calendarios usas hoy? | Fase 5 / 10 |
+| F2 | Apple Health / Health Connect: ¿usas reloj o pulsera? | Fase 10 |
+| F3 | Publicación en tiendas o uso privado | Fase 10 |
+| F4 | Nombre definitivo de la app | Con la estética |
+| F5 | Finanzas personales como módulo | Tras la Fase 10 |
+| F6 | Idioma: solo español o preparada para más | Recomiendo solo español, con textos centralizados |
+
+## Lo mínimo para empezar
+
+Si solo respondes a unas pocas: **A1 (teléfono), A3 (estética), A4 (carpeta), A9 (MVP) y B3 (muestra de tu historial)**. Con eso puedo comenzar la Fase 1 aplicando mis recomendaciones en el resto.
