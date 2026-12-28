@@ -1,5 +1,18 @@
 # 15. Propuesta de MVP
 
+## Alcance aprobado por Paula (2026-12-28)
+
+Sustituye a lo que difiera más abajo.
+
+- **Cuentas:** «Continuar con Apple» y código por correo; Face ID opcional. Cada persona con sus datos (ADR 0008).
+- **Configuración inicial:** nombre, combinación de colores y módulos visibles.
+- **Hoy:** tareas del día con subtareas y notas, próximo entreno.
+- **Agenda:** día, semana y mes; tipos de evento configurados (letra y color) con sus campos.
+- **Entreno:** rutinas, semana con tic por entreno hecho, sesión activa con descanso, resumen, historial y año deportivo.
+- **Colores:** las 16 combinaciones; «Color propio» después.
+- **Distribución:** gratis, solo invitadas, por TestFlight.
+- **Fuera de la primera versión:** Comidas (menú, recetas, compra, cocina), Notas, Objetivos, Hábitos, Ahorros y gastos, Wishlist, asistente de IA, integraciones. Sus pestañas no se muestran hasta que existan.
+
 ## Criterio
 
 El MVP debe ser **útil en el día a día desde la primera semana** y empezar a acumular el dato más valioso y más difícil de reconstruir: el historial de entrenamiento.
