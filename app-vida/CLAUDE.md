@@ -70,6 +70,6 @@ Se documentarán aquí cuando exista el proyecto (instalación, arranque, lint, 
 ## Interfaz (actualizado tras el manual «bloom.»)
 
 - Fuente de verdad visual: `docs/16-sistema-de-diseno.md`. Dirección elegida por Paula: estilo «Notas» en blanco, solo gris, rosa muy pastel y amarillo muy pastel, con emojis; sin fichas grandes de color. Pendiente de su aprobación final antes de implementar pantallas.
-- Pestañas: Hoy · Agenda · Entreno · Comidas · Mi vida.
+- Pestañas: Hoy · Agenda · Entreno · Comidas · Más. Nombres neutros, sin frases en pantalla; colores elegibles por cada usuaria; sin emojis en la maqueta.
 - Módulos añadidos: Mi libretita, tareas con subtareas y notas, Ahorros y gastos, Wishlist, enlaces (también de TikTok).
 - Aire de iPhone nativo y tono humano: listas antes que tarjetas, un botón principal por pantalla, SF Pro, SF Symbols, emojis de Apple opcionales.
