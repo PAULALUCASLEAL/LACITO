@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 
 import { addMonths, firstOfMonth, formatMonthYear, formatShortDate, isValidLocalDate, parseTime, toLocalDate, type LocalDate } from '@/core/dates';
-import { addEvent, listEventTypes, setEventTypeColor } from '@/features/agenda/data/agendaRepo';
+import { addEvent, deleteEvent, getEvent, listEventTypes, setEventTypeColor, updateEvent } from '@/features/agenda/data/agendaRepo';
 import { EVENT_COLORS, type EventField } from '@/features/agenda/domain/eventTypes';
 import { validateDraft, type DraftError, type EventDraft, type EventType } from '@/features/agenda/domain/events';
 import { BackButton, PrimaryButton, Screen, Section, Title } from '@/ui/components';
@@ -19,12 +19,13 @@ const ERRORS: Record<DraftError, string> = {
 };
 
 export default function NewEventScreen() {
-  const params = useLocalSearchParams<{ date?: string }>();
+  const params = useLocalSearchParams<{ date?: string; id?: string }>();
   const router = useRouter();
   const db = useSQLiteContext();
   const { theme } = useTheme();
   const initialDate = params.date && isValidLocalDate(params.date) ? params.date : toLocalDate(new Date());
 
+  const editingId = params.id ?? null;
   const [types, setTypes] = useState<EventType[]>([]);
   const [typeId, setTypeId] = useState<string | null>(null);
   const [date, setDate] = useState<LocalDate>(initialDate);
@@ -36,11 +37,27 @@ export default function NewEventScreen() {
   const [pickerMonth, setPickerMonth] = useState<LocalDate>(firstOfMonth(initialDate));
 
   useEffect(() => {
-    void listEventTypes(db).then((t) => {
+    let alive = true;
+    void (async () => {
+      const [t, event] = await Promise.all([listEventTypes(db), editingId ? getEvent(db, editingId) : null]);
+      if (!alive) return;
       setTypes(t);
-      setTypeId((current) => current ?? t[0]?.id ?? null);
-    });
-  }, [db]);
+      if (event) {
+        setTypeId(event.typeId);
+        setDate(event.localDate);
+        setEndDate(event.endDate);
+        setTime(event.startTime ?? '');
+        setEndTime(event.endTime ?? '');
+        setDetails(event.details);
+        setPickerMonth(firstOfMonth(event.localDate));
+      } else {
+        setTypeId((current) => current ?? t[0]?.id ?? null);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [db, editingId]);
 
   const type = types.find((t) => t.id === typeId);
   const has = (kind: EventField['kind']) => !!type?.fields.some((f) => f.kind === kind);
@@ -63,8 +80,16 @@ export default function NewEventScreen() {
 
   const save = async () => {
     if (!draft || message) return;
-    await addEvent(db, draft);
+    if (editingId) await updateEvent(db, editingId, draft);
+    else await addEvent(db, draft);
     router.back();
+  };
+  const remove = () => {
+    if (!editingId) return;
+    Alert.alert('Eliminar evento', type?.name ?? '', [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Eliminar', style: 'destructive', onPress: () => void deleteEvent(db, editingId).then(() => router.back()) },
+    ]);
   };
 
   const pickColor = (color: string) => {
@@ -143,7 +168,7 @@ export default function NewEventScreen() {
   return (
     <Screen footer={<PrimaryButton label="Guardar" onPress={() => void save()} disabled={!draft || !!message} />}>
       <BackButton />
-      <Title>Nuevo evento</Title>
+      <Title>{editingId ? 'Evento' : 'Nuevo evento'}</Title>
       <View style={styles.types}>
         {types.map((t) => {
           const selected = t.id === typeId;
@@ -173,6 +198,11 @@ export default function NewEventScreen() {
           );
         })}
       </View>
+      {editingId ? (
+        <Pressable onPress={remove} accessibilityRole="button" style={{ minHeight: touch, justifyContent: 'center', marginTop: space.xl }}>
+          <Text style={{ color: theme.link, fontSize: font.body }}>Eliminar evento</Text>
+        </Pressable>
+      ) : null}
     </Screen>
   );
 }

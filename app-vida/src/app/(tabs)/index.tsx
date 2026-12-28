@@ -64,7 +64,7 @@ export default function TodayScreen() {
       />
       {todayEvents.length > 0 ? <Section>Agenda</Section> : null}
       {todayEvents.map((e) => (
-        <EventRow key={e.id} event={e} type={typeOf(e)} />
+        <EventRow key={e.id} event={e} type={typeOf(e)} onPress={() => router.push({ pathname: '/evento-nuevo', params: { id: e.id } })} />
       ))}
       {workouts.length > 0 ? <Section>Entreno</Section> : null}
       {workouts.map((item) => (

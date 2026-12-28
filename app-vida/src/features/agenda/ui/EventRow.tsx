@@ -11,13 +11,14 @@ export function TypeBadge({ type, size = 26 }: { type: EventType | undefined; si
   );
 }
 
-export function EventRow({ event, type, onLongPress }: { event: CalendarEvent; type: EventType | undefined; onLongPress?: () => void }) {
+export function EventRow({ event, type, onPress, onLongPress }: { event: CalendarEvent; type: EventType | undefined; onPress?: () => void; onLongPress?: () => void }) {
   return (
     <Row
       lead={<TypeBadge type={type} />}
       title={eventTitle(event, type)}
       right={eventTimeLabel(event)}
-      onPress={onLongPress ? () => {} : undefined}
+      onPress={onPress ?? (onLongPress ? () => {} : undefined)}
+      chevron={!!onPress}
       onLongPress={onLongPress}
       accessibilityLabel={`${type?.name ?? 'Evento'}, ${eventTitle(event, type)}`}
     />

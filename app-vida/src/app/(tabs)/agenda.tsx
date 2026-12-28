@@ -104,7 +104,7 @@ export default function AgendaScreen() {
         <Section>{formatShortDate(selected)}</Section>
           {dayEvents.length === 0 ? <Empty>Sin eventos</Empty> : null}
           {dayEvents.map((e) => (
-            <EventRow key={e.id} event={e} type={typeOf(e)} onLongPress={() => confirmDelete(e.id, eventTitle(e, typeOf(e)))} />
+            <EventRow key={e.id} event={e} type={typeOf(e)} onPress={() => router.push({ pathname: '/evento-nuevo', params: { id: e.id } })} onLongPress={() => confirmDelete(e.id, eventTitle(e, typeOf(e)))} />
           ))}
         </>
       ) : null}

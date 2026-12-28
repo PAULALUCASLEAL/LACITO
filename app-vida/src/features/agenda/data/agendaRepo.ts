@@ -64,6 +64,26 @@ export async function addEvent(db: SQLiteDatabase, draft: EventDraft): Promise<v
   );
 }
 
+export async function getEvent(db: SQLiteDatabase, id: string): Promise<CalendarEvent | null> {
+  const row = await db.getFirstAsync<EventRow>(
+    `SELECT id, type_id AS typeId, local_date AS localDate, end_date AS endDate, start_time AS startTime,
+            end_time AS endTime, details_json AS detailsJson
+     FROM calendar_events WHERE id = ? AND deleted_at IS NULL`,
+    [id],
+  );
+  if (!row) return null;
+  const { detailsJson, ...e } = row;
+  return { ...e, details: parseJson<Record<string, string>>(detailsJson, {}) };
+}
+
+export async function updateEvent(db: SQLiteDatabase, id: string, draft: EventDraft): Promise<void> {
+  await db.runAsync(
+    `UPDATE calendar_events SET type_id = ?, local_date = ?, end_date = ?, start_time = ?, end_time = ?, all_day = ?, details_json = ?, updated_at = ?
+     WHERE id = ?`,
+    [draft.typeId, draft.localDate, draft.endDate, draft.startTime, draft.endTime, draft.startTime ? 0 : 1, JSON.stringify(draft.details), nowIso(), id],
+  );
+}
+
 export async function deleteEvent(db: SQLiteDatabase, id: string): Promise<void> {
   const now = nowIso();
   await db.runAsync('UPDATE calendar_events SET deleted_at = ?, updated_at = ? WHERE id = ?', [now, now, id]);
