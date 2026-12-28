@@ -26,13 +26,15 @@ Los datos de dinero son sensibles: mismas reglas que el resto (RLS, nunca a un p
 
 Mismas pantallas y comportamiento; cambia el carácter.
 
-| # | Nombre | Carácter | Fondo | Selección | Botón | Acento texto | Forma |
+| # | Nombre | Carácter | Fondo | Selección | Botón | Acento | Forma |
 |---|---|---|---|---|---|---|---|
 | 1 | Bloom diary | El manual de Paula, afinado | `#FAF9F6` | `#EBCDD3` | `#EBCDD3` / tinta | `#815060` | radios 14–18, círculos |
-| 2 | Paper | Inspirado en Notion: blanco, serifa, tinta | `#FFFFFF` | `#EFEDE9` | `#252525` / blanco | `#252525` | radios 6–8, casillas cuadradas |
-| 3 | Notes | Inspirado en Notas/Recordatorios: filas como tarjetas blancas | `#F2EFE9` | `#F3EACB` | `#EFDDA0` / tinta | `#7A5E16` | radios 14 |
-| 4 | Cocoa studio | Aire Lululemon: topo y cacao, títulos finos | `#F7F3EE` | `#E3D6CA` | `#6B5548` / blanco | `#6B5548` | botones píldora, secciones en versalitas |
-| 5 | Matcha fresh | Salvia y azul, letra redondeada | `#F6F8F3` | `#D3DDC6` | `#C5CEB7` / tinta | `#4E5F3C` | radios 20–24 |
+| 2 | iPhone | Tal cual una app de Apple: listas agrupadas blancas sobre gris, título 34, casi sin color | `#F2F2F7` | `#E3E3E8` | `#1C1C1E` / blanco | `#007AFF` (solo enlaces) | radios 12–14, checks negros |
+| 3 | Paper | Estilo Notion: blanco, serifa, tinta | `#FFFFFF` | `#EFEDE9` | `#252525` / blanco | `#252525` | radios 6–8, casillas cuadradas |
+| 4 | Aesthetic | Beige de un solo tono, títulos en cursiva y minúscula | `#F5F1EA` | `#E6DED2` | contorno `#3B3530` | `#3B3530` | botón píldora con contorno |
+| 5 | Color pop | Cada fila es una ficha pastel, letra redondeada gruesa | `#FFFDF9` | `#F6C9D3` | `#F2A9B9` / tinta | `#B0566B` | radios 18–22 |
+
+En los diseños 2, 3 y 4 las categorías se dibujan en tonos neutros (sin color).
 
 ## Tokens comunes
 
