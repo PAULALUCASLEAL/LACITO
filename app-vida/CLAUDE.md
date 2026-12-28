@@ -9,7 +9,7 @@ Aplicación móvil para varias personas (ADR 0008; Paula es la primera usuaria y
 ## Estado y forma de trabajar
 
 - El proyecto avanza **por fases** (`docs/10-roadmap.md`). No adelantar trabajo de fases posteriores.
-- **Fase actual: 0 (análisis).** Diseño aprobado; no escribir código de aplicación hasta que Paula apruebe la arquitectura.
+- **Fase actual: 1 (base y primera versión).** Diseño y arquitectura aprobados por Paula el 2026-12-28. Alcance en `docs/15-mvp.md`.
 - La **estética está decidida** (ver «Interfaz»). Nombre e icono siguen pendientes de su aprobación.
 - Toda decisión arquitectónica relevante se registra como ADR en `docs/adr/`. Si se cambia una decisión, se crea un ADR nuevo que sustituye al anterior; no se reescribe el antiguo.
 - Mantener `docs/` al día cuando cambie el comportamiento, el modelo de datos o el alcance.
@@ -52,8 +52,8 @@ app-vida/
 ├── CLAUDE.md
 ├── README.md
 ├── docs/                 # documentación y ADR
-├── app/                  # rutas (Expo Router)
 ├── src/
+│   ├── app/              # rutas (Expo Router)
 │   ├── features/         # un directorio por módulo: domain / data / ui
 │   ├── core/             # db, sync, propuestas, notificaciones, fechas, unidades
 │   └── ui/               # componentes reutilizables y tokens de diseño
@@ -65,7 +65,15 @@ app-vida/
 
 ## Comandos
 
-Se documentarán aquí cuando exista el proyecto (instalación, arranque, lint, tipos, pruebas, migraciones, compilación).
+Desde `app-vida/`:
+
+- `npm install` — dependencias. Para añadir un paquete de Expo, usar la versión de `node_modules/expo/bundledNativeModules.json`.
+- `npm run typecheck` — tipos (`tsc --noEmit`).
+- `npm test` — pruebas unitarias (Jest, `*.test.ts`).
+- `npm run ios` — abrir en el simulador de iPhone (requiere Mac con Xcode).
+- `npx expo export --platform web` — compilación web, solo para revisar pantallas en navegador (necesita las cabeceras COOP/COEP por SQLite).
+
+Las rutas viven en `src/app/` (Expo Router). Las migraciones de SQLite están en `src/core/db/migrations.ts`: solo se añaden entradas nuevas.
 
 ## Interfaz (diseño aprobado por Paula el 2026-12-28)
 

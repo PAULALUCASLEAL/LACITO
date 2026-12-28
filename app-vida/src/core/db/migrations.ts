@@ -1,0 +1,72 @@
+import type { SQLiteDatabase } from 'expo-sqlite';
+
+/**
+ * Versioned, append-only migrations. Never edit one that has shipped: add a new entry.
+ * Every syncable table carries id, user_id, created_at, updated_at, deleted_at.
+ * `user_id` is 'local' until the account exists (auth arrives with sync).
+ */
+const MIGRATIONS: readonly string[] = [
+  `
+  CREATE TABLE user_preferences (
+    id TEXT PRIMARY KEY NOT NULL,
+    user_id TEXT NOT NULL DEFAULT 'local',
+    key TEXT NOT NULL,
+    value_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    deleted_at TEXT
+  );
+  CREATE UNIQUE INDEX user_preferences_key ON user_preferences (user_id, key);
+
+  CREATE TABLE workout_templates (
+    id TEXT PRIMARY KEY NOT NULL,
+    user_id TEXT NOT NULL DEFAULT 'local',
+    name TEXT NOT NULL,
+    estimated_minutes INTEGER,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    deleted_at TEXT
+  );
+
+  CREATE TABLE weekly_plan_entries (
+    id TEXT PRIMARY KEY NOT NULL,
+    user_id TEXT NOT NULL DEFAULT 'local',
+    weekday INTEGER NOT NULL CHECK (weekday BETWEEN 1 AND 7),
+    template_id TEXT NOT NULL REFERENCES workout_templates (id),
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    deleted_at TEXT
+  );
+  CREATE INDEX weekly_plan_entries_weekday ON weekly_plan_entries (user_id, weekday);
+
+  CREATE TABLE workout_sessions (
+    id TEXT PRIMARY KEY NOT NULL,
+    user_id TEXT NOT NULL DEFAULT 'local',
+    template_id TEXT REFERENCES workout_templates (id),
+    template_name TEXT NOT NULL,
+    local_date TEXT NOT NULL,
+    timezone TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN ('completed')),
+    completed_at TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    deleted_at TEXT
+  );
+  CREATE INDEX workout_sessions_date ON workout_sessions (user_id, local_date);
+  `,
+];
+
+export async function migrate(db: SQLiteDatabase): Promise<void> {
+  await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+  const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
+  let version = row?.user_version ?? 0;
+  while (version < MIGRATIONS.length) {
+    const sql = MIGRATIONS[version];
+    if (!sql) break;
+    await db.withTransactionAsync(async () => {
+      await db.execAsync(sql);
+    });
+    version += 1;
+    await db.execAsync(`PRAGMA user_version = ${version}`);
+  }
+}
