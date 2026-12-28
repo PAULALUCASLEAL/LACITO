@@ -6,7 +6,7 @@ import { useSQLiteContext } from 'expo-sqlite';
 import { isoWeekday, toLocalDate } from '@/core/dates';
 import { addPlannedWorkout } from '@/features/training/data/trainingRepo';
 import { WEEKDAY_SHORT } from '@/features/training/domain/week';
-import { PrimaryButton, Screen, Section, Title } from '@/ui/components';
+import { BackButton, PrimaryButton, Screen, Section, Title } from '@/ui/components';
 import { useTheme } from '@/ui/theme/ThemeProvider';
 import { font, radius, space, touch } from '@/ui/theme/tokens';
 
@@ -31,9 +31,7 @@ export default function NewWorkoutScreen() {
   const input = [styles.input, { borderColor: theme.line, color: theme.ink, backgroundColor: theme.bg }];
   return (
     <Screen footer={<PrimaryButton label="Guardar" onPress={() => void save()} disabled={!valid} />}>
-      <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Volver" hitSlop={12} style={styles.back}>
-        <Text style={{ fontSize: 22, color: theme.ink }}>‹</Text>
-      </Pressable>
+      <BackButton />
       <Title>Nuevo entreno</Title>
       <Section>Nombre</Section>
       <TextInput value={name} onChangeText={setName} placeholder="Nombre" placeholderTextColor={theme.muted} accessibilityLabel="Nombre del entreno" autoFocus style={input} />
@@ -65,5 +63,4 @@ const styles = StyleSheet.create({
   input: { minHeight: touch, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.md, fontSize: font.body },
   days: { flexDirection: 'row', gap: 6 },
   day: { flex: 1, minHeight: touch, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
-  back: { width: 44, height: 44, justifyContent: 'center', marginTop: -16, marginBottom: 8 },
 });

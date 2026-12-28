@@ -54,6 +54,55 @@ const MIGRATIONS: readonly string[] = [
   );
   CREATE INDEX workout_sessions_date ON workout_sessions (user_id, local_date);
   `,
+  `
+  CREATE TABLE tasks (
+    id TEXT PRIMARY KEY NOT NULL,
+    user_id TEXT NOT NULL DEFAULT 'local',
+    parent_id TEXT REFERENCES tasks (id),
+    title TEXT NOT NULL,
+    notes TEXT NOT NULL DEFAULT '',
+    local_date TEXT,
+    position INTEGER NOT NULL DEFAULT 0,
+    completed_at TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    deleted_at TEXT
+  );
+  CREATE INDEX tasks_date ON tasks (user_id, local_date);
+  CREATE INDEX tasks_parent ON tasks (parent_id);
+
+  CREATE TABLE event_types (
+    id TEXT PRIMARY KEY NOT NULL,
+    user_id TEXT NOT NULL DEFAULT 'local',
+    key TEXT NOT NULL,
+    name TEXT NOT NULL,
+    letter TEXT NOT NULL,
+    color TEXT NOT NULL,
+    fields_json TEXT NOT NULL,
+    position INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    deleted_at TEXT
+  );
+  CREATE UNIQUE INDEX event_types_key ON event_types (user_id, key);
+
+  CREATE TABLE calendar_events (
+    id TEXT PRIMARY KEY NOT NULL,
+    user_id TEXT NOT NULL DEFAULT 'local',
+    type_id TEXT NOT NULL REFERENCES event_types (id),
+    local_date TEXT NOT NULL,
+    end_date TEXT,
+    start_time TEXT,
+    end_time TEXT,
+    all_day INTEGER NOT NULL DEFAULT 0,
+    timezone TEXT NOT NULL,
+    details_json TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    deleted_at TEXT
+  );
+  CREATE INDEX calendar_events_date ON calendar_events (user_id, local_date);
+  `,
 ];
 
 export async function migrate(db: SQLiteDatabase): Promise<void> {

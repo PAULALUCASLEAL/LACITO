@@ -1,7 +1,6 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
 
-import { Check, Row, Screen, Section, Title } from '@/ui/components';
+import { BackButton, Check, Row, Screen, Section, Title } from '@/ui/components';
 import { useTheme } from '@/ui/theme/ThemeProvider';
 import { THEMES, type Theme } from '@/ui/theme/themes';
 
@@ -17,7 +16,6 @@ function Swatches({ t }: { t: Theme }) {
 }
 
 export default function ColorsScreen() {
-  const router = useRouter();
   const { theme, setTheme } = useTheme();
   const group = (dark: boolean) =>
     THEMES.filter((t) => t.dark === dark).map((t) => (
@@ -39,9 +37,7 @@ export default function ColorsScreen() {
     ));
   return (
     <Screen>
-      <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Volver" hitSlop={12} style={styles.back}>
-        <Text style={{ fontSize: 22, color: theme.ink }}>‹</Text>
-      </Pressable>
+      <BackButton />
       <Title>Colores</Title>
       <Section>Claros</Section>
       {selectedMark(group(false))}
@@ -54,5 +50,4 @@ export default function ColorsScreen() {
 const styles = StyleSheet.create({
   dot: { width: 24, height: 24, borderRadius: 12 },
   line: { flexDirection: 'row', alignItems: 'center' },
-  back: { width: 44, height: 44, justifyContent: 'center', marginTop: -16, marginBottom: 8 },
 });

@@ -3,7 +3,10 @@ import { SQLiteProvider } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import type { SQLiteDatabase } from 'expo-sqlite';
+
 import { migrate } from '@/core/db/migrations';
+import { ensureDefaultEventTypes } from '@/features/agenda/data/agendaRepo';
 import { ThemeProvider, useTheme } from '@/ui/theme/ThemeProvider';
 
 function Navigator() {
@@ -16,10 +19,15 @@ function Navigator() {
   );
 }
 
+async function initDatabase(db: SQLiteDatabase) {
+  await migrate(db);
+  await ensureDefaultEventTypes(db);
+}
+
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
-      <SQLiteProvider databaseName="bloom.db" onInit={migrate}>
+      <SQLiteProvider databaseName="bloom.db" onInit={initDatabase}>
         <ThemeProvider>
           <Navigator />
         </ThemeProvider>

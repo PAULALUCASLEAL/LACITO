@@ -37,3 +37,41 @@ Todavía no hay código de aplicación. No se empieza a implementar hasta que:
 Las instrucciones permanentes para el desarrollo están en [CLAUDE.md](CLAUDE.md).
 
 - [16 · Sistema de diseño e interfaz](docs/16-sistema-de-diseno.md) — 5 diseños propuestos, tokens, módulos nuevos (libretita, ahorros, wishlist).
+
+## Ver la app en tu Mac
+
+Hace falta [Node.js](https://nodejs.org) (versión 20 o superior) y Git.
+
+```bash
+git clone https://github.com/paulalucasleal/lacito.git
+```
+
+```bash
+cd lacito
+```
+
+```bash
+git checkout claude/laughing-sagan-boav2b
+```
+
+```bash
+cd app-vida
+```
+
+```bash
+npm install
+```
+
+```bash
+npx expo start --web
+```
+
+Se abre en `http://localhost:8081`. Para verla con tamaño de móvil, en Chrome: Ver → Opciones para desarrolladores → Herramientas para desarrolladores, y el icono de móvil.
+
+Para verla en el simulador de iPhone (con Xcode instalado), en lugar del último paso:
+
+```bash
+npx expo start --ios
+```
+
+Los datos se guardan en el propio navegador o simulador; cada uno empieza vacío.

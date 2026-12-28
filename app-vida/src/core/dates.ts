@@ -51,3 +51,65 @@ export function formatLongDate(date: LocalDate): string {
   const d = parse(date);
   return `${WEEKDAYS[isoWeekday(date) - 1]}, ${d.getDate()} de ${MONTHS_LONG[d.getMonth()]}`;
 }
+
+const WEEKDAYS_SHORT = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+
+/** `Lun 4 ene`. */
+export function formatShortDate(date: LocalDate): string {
+  const d = parse(date);
+  return `${WEEKDAYS_SHORT[isoWeekday(date) - 1]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+}
+
+export function isValidLocalDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  try {
+    return toLocalDate(parse(value)) === value;
+  } catch {
+    return false;
+  }
+}
+
+export function firstOfMonth(date: LocalDate): LocalDate {
+  return `${date.slice(0, 7)}-01`;
+}
+
+export function addMonths(date: LocalDate, months: number): LocalDate {
+  const d = parse(firstOfMonth(date));
+  d.setMonth(d.getMonth() + months);
+  return toLocalDate(d);
+}
+
+/** `Enero 2027`. */
+export function formatMonthYear(date: LocalDate): string {
+  const d = parse(date);
+  const name = MONTHS_LONG[d.getMonth()] ?? '';
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${d.getFullYear()}`;
+}
+
+/** Weeks (Monday first) covering the month of `date`; days outside the month are null. */
+export function monthGrid(date: LocalDate): (LocalDate | null)[][] {
+  const first = firstOfMonth(date);
+  const month = first.slice(0, 7);
+  const weeks: (LocalDate | null)[][] = [];
+  let cursor = mondayOf(first);
+  while (cursor.slice(0, 7) <= month) {
+    const week: (LocalDate | null)[] = [];
+    for (let i = 0; i < 7; i += 1) {
+      const day = addDays(cursor, i);
+      week.push(day.slice(0, 7) === month ? day : null);
+    }
+    if (week.some((d) => d !== null)) weeks.push(week);
+    cursor = addDays(cursor, 7);
+  }
+  return weeks;
+}
+
+/** Normalises `930`, `9:30`, `09.30` to `09:30`; null when it is not a time of day. */
+export function parseTime(value: string): string | null {
+  const m = value.trim().match(/^(\d{1,2})(?:[:.h](\d{2}))?$/) ?? value.trim().match(/^(\d{2})(\d{2})$/);
+  if (!m) return null;
+  const h = Number(m[1]);
+  const min = Number(m[2] ?? '0');
+  if (h > 23 || min > 59) return null;
+  return `${pad(h)}:${pad(min)}`;
+}

@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useState, type ReactNode } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/ui/theme/ThemeProvider';
@@ -69,6 +70,11 @@ type RowProps = {
   chevron?: boolean;
   onPress?: () => void;
   onLongPress?: () => void;
+  /** Separate tap target for the leading control (the tick), so the row itself can open a detail. */
+  onLeadPress?: () => void;
+  leadLabel?: string;
+  leadChecked?: boolean;
+  strike?: boolean;
   accessibilityLabel?: string;
   accessibilityState?: { checked?: boolean; selected?: boolean };
   accessibilityRole?: 'button' | 'checkbox' | 'radio';
@@ -76,9 +82,35 @@ type RowProps = {
 
 export function Row(p: RowProps) {
   const { theme } = useTheme();
+  const lead =
+    p.lead && p.onLeadPress ? (
+      <Pressable
+        onPress={p.onLeadPress}
+        accessibilityRole="checkbox"
+        accessibilityLabel={p.leadLabel ?? p.title}
+        accessibilityState={{ checked: !!p.leadChecked }}
+        hitSlop={11}
+      >
+        {p.lead}
+      </Pressable>
+    ) : (
+      p.lead
+    );
+  if (p.onLeadPress) {
+    return (
+      <View style={styles.row}>
+        {lead}
+        <Pressable onPress={p.onPress} onLongPress={p.onLongPress} accessibilityRole="button" accessibilityLabel={p.accessibilityLabel} style={({ pressed }) => [styles.rowInner, pressed && { opacity: 0.55 }]}>
+          <Text numberOfLines={1} style={[styles.rowTitle, { color: p.muted ? theme.ink2 : theme.ink, textDecorationLine: p.strike ? 'line-through' : 'none' }]}>{p.title}</Text>
+          {p.right ? <Text style={[styles.rowRight, { color: theme.ink2 }]}>{p.right}</Text> : null}
+          {p.chevron ? <Text style={{ color: theme.ink2, fontSize: 15 }}>›</Text> : null}
+        </Pressable>
+      </View>
+    );
+  }
   const body = (
     <>
-      {p.lead}
+      {lead}
       {p.label ? <Text style={[styles.rowLabel, { color: theme.ink2 }]}>{p.label}</Text> : null}
       <Text numberOfLines={1} style={[styles.rowTitle, { color: p.muted ? theme.ink2 : theme.ink, fontWeight: p.bold ? '600' : '400' }]}>
         {p.title}
@@ -132,8 +164,65 @@ const styles = StyleSheet.create({
   check: { width: 22, height: 22 },
   checkRing: { borderRadius: 11, borderWidth: 1.2, alignItems: 'center', justifyContent: 'center' },
   row: { minHeight: touch, flexDirection: 'row', alignItems: 'center', gap: space.md },
+  rowInner: { flex: 1, minHeight: touch, flexDirection: 'row', alignItems: 'center', gap: space.md },
+  back: { width: 44, height: 44, justifyContent: 'center', marginTop: -16, marginBottom: 8 },
+  add: { flex: 1, minHeight: touch, fontSize: font.body, padding: 0 },
+  seg: { flexDirection: 'row', borderRadius: 9, padding: 2, marginBottom: space.lg },
+  segItem: { flex: 1, minHeight: 34, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
   rowLabel: { width: 34, fontSize: 12, letterSpacing: 0.5, textTransform: 'uppercase' },
   rowTitle: { flex: 1, fontSize: font.body },
   rowRight: { fontSize: font.small, fontVariant: ['tabular-nums'] },
   button: { minHeight: 50, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
 });
+
+export function BackButton() {
+  const router = useRouter();
+  const { theme } = useTheme();
+  return (
+    <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Volver" hitSlop={12} style={styles.back}>
+      <Text style={{ fontSize: 22, color: theme.ink }}>‹</Text>
+    </Pressable>
+  );
+}
+
+/** One-line "type and press return" row for adding items without leaving the list. */
+export function InlineAdd({ placeholder, onSubmit }: { placeholder: string; onSubmit: (text: string) => void }) {
+  const { theme } = useTheme();
+  const [text, setText] = useState('');
+  const submit = () => {
+    if (text.trim()) onSubmit(text);
+    setText('');
+  };
+  return (
+    <View style={styles.row}>
+      <Text style={{ width: 22, textAlign: 'center', color: theme.ink2, fontSize: 18 }}>+</Text>
+      <TextInput
+        value={text}
+        onChangeText={setText}
+        onSubmitEditing={submit}
+        placeholder={placeholder}
+        placeholderTextColor={theme.ink2}
+        accessibilityLabel={placeholder}
+        returnKeyType="done"
+        blurOnSubmit={false}
+        style={[styles.add, { color: theme.ink }]}
+      />
+    </View>
+  );
+}
+
+export function Segmented<T extends string>({ options, value, onChange }: { options: readonly { value: T; label: string }[]; value: T; onChange: (v: T) => void }) {
+  const { theme } = useTheme();
+  return (
+    <View accessibilityRole="tablist" style={[styles.seg, { backgroundColor: theme.surface }]}>
+      {options.map((o) => {
+        const selected = o.value === value;
+        return (
+          <Pressable key={o.value} onPress={() => onChange(o.value)} accessibilityRole="tab" accessibilityState={{ selected }} style={[styles.segItem, selected && { backgroundColor: theme.bg }]}>
+            <Text style={{ fontSize: 13, color: selected ? theme.ink : theme.ink2, fontWeight: selected ? '600' : '500' }}>{o.label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}

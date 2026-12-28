@@ -1,35 +1,83 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useSQLiteContext } from 'expo-sqlite';
 
-import { addDays, dayOfMonth, formatWeekRange } from '@/core/dates';
-import { useTrainingWeek } from '@/features/training/data/useTrainingWeek';
-import { Empty, Row, Screen, Section, Title } from '@/ui/components';
+import { addDays, addMonths, dayOfMonth, firstOfMonth, formatMonthYear, formatShortDate, mondayOf, toLocalDate, type LocalDate } from '@/core/dates';
+import { deleteEvent } from '@/features/agenda/data/agendaRepo';
+import { useAgenda } from '@/features/agenda/data/useAgenda';
+import { eventsOn, eventTitle } from '@/features/agenda/domain/events';
+import { EventRow } from '@/features/agenda/ui/EventRow';
+import { Empty, PrimaryButton, Screen, Section, Segmented, Title } from '@/ui/components';
+import { MonthGrid } from '@/ui/components/MonthGrid';
 import { useTheme } from '@/ui/theme/ThemeProvider';
 
 const LETTERS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'] as const;
+const VIEWS = [{ value: 'day', label: 'Día' }, { value: 'month', label: 'Mes' }] as const;
 
 export default function AgendaScreen() {
   const { theme } = useTheme();
-  const { week, monday, today } = useTrainingWeek();
-  const items = week?.days.find((d) => d.date === today)?.items ?? [];
+  const router = useRouter();
+  const db = useSQLiteContext();
+  const [today] = useState<LocalDate>(() => toLocalDate(new Date()));
+  const [selected, setSelected] = useState<LocalDate>(today);
+  const [view, setView] = useState<'day' | 'month'>('day');
+  const [month, setMonth] = useState<LocalDate>(firstOfMonth(today));
+
+  const monday = mondayOf(selected);
+  const from = view === 'day' ? monday : month;
+  const to = view === 'day' ? addDays(monday, 6) : addDays(addMonths(month, 1), -1);
+  const { events, typeOf, reload } = useAgenda(from, to);
+  const dayEvents = eventsOn(events, selected);
+
+  const confirmDelete = (id: string, title: string) =>
+    Alert.alert('Eliminar evento', title, [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Eliminar', style: 'destructive', onPress: () => void deleteEvent(db, id).then(reload) },
+    ]);
+
+  const dots = (date: LocalDate) => eventsOn(events, date).map((e) => typeOf(e)?.color ?? theme.muted);
+
   return (
-    <Screen>
-      <Title caption={formatWeekRange(monday)}>Agenda</Title>
-      <View style={styles.strip}>
-        {LETTERS.map((letter, i) => {
-          const date = addDays(monday, i);
-          const selected = date === today;
-          return (
-            <View key={date} style={[styles.day, selected && { backgroundColor: theme.ink }]}>
-              <Text style={{ fontSize: 11, color: selected ? theme.bg : theme.ink2 }}>{letter}</Text>
-              <Text style={{ fontSize: 15, fontWeight: '600', color: selected ? theme.bg : theme.ink }}>{dayOfMonth(date)}</Text>
-            </View>
-          );
-        })}
-      </View>
-      <Section>Hoy</Section>
-      {items.length === 0 ? <Empty>Sin eventos</Empty> : null}
-      {items.map((item) => (
-        <Row key={item.entryId} title={item.name} right={item.minutes ? `${item.minutes} min` : undefined} />
+    <Screen footer={<PrimaryButton label="Nuevo evento" onPress={() => router.push({ pathname: '/evento-nuevo', params: { date: selected } })} />}>
+      <Title>{view === 'day' ? 'Agenda' : formatMonthYear(month)}</Title>
+      <Segmented options={VIEWS} value={view} onChange={setView} />
+      {view === 'day' ? (
+        <View style={styles.strip}>
+          {LETTERS.map((letter, i) => {
+            const date = addDays(monday, i);
+            const isSelected = date === selected;
+            const marks = dots(date).slice(0, 3);
+            return (
+              <Pressable key={date} onPress={() => setSelected(date)} accessibilityRole="button" accessibilityLabel={formatShortDate(date)} accessibilityState={{ selected: isSelected }} style={[styles.day, isSelected && { backgroundColor: theme.ink }]}>
+                <Text style={{ fontSize: 11, color: isSelected ? theme.bg : theme.ink2 }}>{letter}</Text>
+                <Text style={{ fontSize: 15, fontWeight: '600', color: isSelected ? theme.bg : theme.ink }}>{dayOfMonth(date)}</Text>
+                <View style={styles.dots}>
+                  {marks.map((c, k) => (
+                    <View key={k} style={[styles.dot, { backgroundColor: c }]} />
+                  ))}
+                </View>
+              </Pressable>
+            );
+          })}
+        </View>
+      ) : (
+        <>
+          <View style={styles.monthNav}>
+            <Pressable onPress={() => setMonth(addMonths(month, -1))} accessibilityRole="button" accessibilityLabel="Mes anterior" hitSlop={10} style={styles.arrow}>
+              <Text style={{ fontSize: 20, color: theme.ink }}>‹</Text>
+            </Pressable>
+            <Pressable onPress={() => setMonth(addMonths(month, 1))} accessibilityRole="button" accessibilityLabel="Mes siguiente" hitSlop={10} style={styles.arrow}>
+              <Text style={{ fontSize: 20, color: theme.ink }}>›</Text>
+            </Pressable>
+          </View>
+          <MonthGrid month={month} selected={selected} today={today} onSelect={setSelected} dots={dots} />
+        </>
+      )}
+      <Section>{formatShortDate(selected)}</Section>
+      {dayEvents.length === 0 ? <Empty>Sin eventos</Empty> : null}
+      {dayEvents.map((e) => (
+        <EventRow key={e.id} event={e} type={typeOf(e)} onLongPress={() => confirmDelete(e.id, eventTitle(e, typeOf(e)))} />
       ))}
     </Screen>
   );
@@ -37,5 +85,9 @@ export default function AgendaScreen() {
 
 const styles = StyleSheet.create({
   strip: { flexDirection: 'row', justifyContent: 'space-between' },
-  day: { width: 40, paddingVertical: 6, borderRadius: 12, alignItems: 'center', gap: 2 },
+  day: { width: 42, minHeight: 58, paddingVertical: 6, borderRadius: 12, alignItems: 'center', gap: 2 },
+  dots: { flexDirection: 'row', gap: 3, height: 5 },
+  dot: { width: 5, height: 5, borderRadius: 3 },
+  monthNav: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, marginTop: -8 },
+  arrow: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
 });
