@@ -35,3 +35,5 @@ Todavía no hay código de aplicación. No se empieza a implementar hasta que:
 | — | [ADR](docs/adr/README.md) | Registro de decisiones arquitectónicas |
 
 Las instrucciones permanentes para el desarrollo están en [CLAUDE.md](CLAUDE.md).
+
+- [16 · Sistema de diseño e interfaz](docs/16-sistema-de-diseno.md) — 5 diseños propuestos, tokens, módulos nuevos (libretita, ahorros, wishlist).

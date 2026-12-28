@@ -12,7 +12,7 @@ Cinco pestañas, pensadas para el pulgar:
 | **Agenda** | Día / semana / mes / año |
 | **Entreno** | Rutinas, historial, calistenia, cardio, flexibilidad |
 | **Comida** | Menú, recetario, compra, despensa, cocina, registro |
-| **Más** | Objetivos, hábitos, estadísticas, recuperación, asistente, ajustes |
+| **Mi vida** | Mi libretita, objetivos, hábitos y bienestar, ahorros y gastos, wishlist, revisión, asistente, ajustes (ver `16-sistema-de-diseno.md`; la pestaña «Comida» pasa a llamarse «Comidas») |
 
 Acción rápida global (botón siempre accesible): *registrar comida · empezar entrenamiento · añadir evento · cambiar el plan de hoy · hablar con el asistente*.
 

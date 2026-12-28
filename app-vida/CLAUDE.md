@@ -66,3 +66,10 @@ app-vida/
 ## Comandos
 
 Se documentarán aquí cuando exista el proyecto (instalación, arranque, lint, tipos, pruebas, migraciones, compilación).
+
+## Interfaz (actualizado tras el manual «bloom.»)
+
+- Fuente de verdad visual: `docs/16-sistema-de-diseno.md`. Hay 5 diseños propuestos; no implementar pantallas hasta que Paula elija uno.
+- Pestañas: Hoy · Agenda · Entreno · Comidas · Mi vida.
+- Módulos añadidos: Mi libretita, tareas con subtareas y notas, Ahorros y gastos, Wishlist, enlaces (también de TikTok).
+- Aire de iPhone nativo y tono humano: listas antes que tarjetas, un botón principal por pantalla, SF Pro, SF Symbols, emojis de Apple opcionales.

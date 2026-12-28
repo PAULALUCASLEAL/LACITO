@@ -1,0 +1,64 @@
+# 16 · Sistema de diseño e interfaz (Fase 0.5)
+
+Estado: **pendiente de que Paula elija uno de los 5 diseños**. Nombre de trabajo «bloom.»; nombre, icono y estética no son definitivos hasta su aprobación.
+
+Prototipo navegable (privado): https://claude.ai/artifact/W5dpxrAtvU3qzfK51TLX9E
+Fuente: manual «bloom. — Manual visual» (25 páginas, 42 pantallas) y anexo de identidad visual.
+
+## Navegación
+
+Cinco pestañas: **Hoy · Agenda · Entreno · Comidas · Mi vida** (sustituye a «Comida / Más» de `05-inventario-pantallas.md`).
+«Mi vida» agrupa: Mi libretita, Objetivos, Hábitos y bienestar, Ahorros y gastos, Wishlist, Mi revisión, asistente y Ajustes.
+
+## Módulos añadidos tras el brief inicial
+
+| Módulo | Qué hace | Datos (a añadir en `07-modelo-datos.md`) |
+|---|---|---|
+| Mi libretita | Notas estilo Notas de Apple / Notion: emoji de página, carpeta, etiquetas, fijadas, listas con círculos, bloques destacados, fotos, enlaces; pasar tarea a la agenda | `note_folders`, `notes`, `note_blocks`, `note_tags` |
+| Tareas con desglose | Cada tarea se abre: subtareas tachables, notas y enlaces dentro | `tasks.parent_id`, `task_notes`, `links` |
+| Ahorros y gastos | Presupuesto mensual, gastos por categoría, metas de ahorro. Apunte manual, sin conexión bancaria | `budgets`, `expense_categories`, `expenses`, `savings_goals`, `savings_entries` |
+| Wishlist | Cosas que quiere comprar: precio, prioridad (pronto / algún día), foto, enlace (tienda, TikTok, Instagram), vínculo opcional con una meta de ahorro | `wishlist_items` |
+| Enlaces | Cualquier nota, tarea o deseo admite enlaces con vista previa | `links` (polimórfica: `owner_type`, `owner_id`, `url`, `title`, `source`) |
+
+Los datos de dinero son sensibles: mismas reglas que el resto (RLS, nunca a un proveedor de IA sin confirmación).
+
+## Los 5 diseños propuestos
+
+Mismas pantallas y comportamiento; cambia el carácter.
+
+| # | Nombre | Carácter | Fondo | Selección | Botón | Acento texto | Forma |
+|---|---|---|---|---|---|---|---|
+| 1 | Bloom diary | El manual de Paula, afinado | `#FAF9F6` | `#EBCDD3` | `#EBCDD3` / tinta | `#815060` | radios 14–18, círculos |
+| 2 | Paper | Inspirado en Notion: blanco, serifa, tinta | `#FFFFFF` | `#EFEDE9` | `#252525` / blanco | `#252525` | radios 6–8, casillas cuadradas |
+| 3 | Notes | Inspirado en Notas/Recordatorios: filas como tarjetas blancas | `#F2EFE9` | `#F3EACB` | `#EFDDA0` / tinta | `#7A5E16` | radios 14 |
+| 4 | Cocoa studio | Aire Lululemon: topo y cacao, títulos finos | `#F7F3EE` | `#E3D6CA` | `#6B5548` / blanco | `#6B5548` | botones píldora, secciones en versalitas |
+| 5 | Matcha fresh | Salvia y azul, letra redondeada | `#F6F8F3` | `#D3DDC6` | `#C5CEB7` / tinta | `#4E5F3C` | radios 20–24 |
+
+## Tokens comunes
+
+- Tinta `#252525`, texto secundario `#6B645F`, línea `#E4DFD8`, superficie `#F0EDE7`, check hecho `#C5CEB7` con borde `#7E8E6C`.
+- Oscuro: fondo `#1E1C1B`, superficie `#2B2826`, tinta `#F4F1EC`, secundario `#B8B0A9`, línea `#3A3633`.
+- Colores de categoría (un único significado en toda la app): Glúteo `#C79DA6`, Pierna `#EBCDD3`, Superior `#A9C3D6`, Cardio `#A8B894`, Movilidad `#E2CF8F`, Clases y estudio `#B9CEDD`, Trabajo `#B9ADA3`, Comidas `#B7C4A3`, Cocina `#E9D9A0`. El color nunca es la única señal.
+- Tipografía: SF Pro del sistema con Dynamic Type. Título 31/bold, sección 20/bold, fila 16/semibold, cuerpo 16–17, metadatos 13 con cifras tabulares.
+- Espaciado 4 · 8 · 12 · 16 · 24 · 32. Área táctil mínima 44 pt.
+- Iconos: SF Symbols en la app. Emojis: nativos de Apple, opcionales y elegidos por Paula por nota, hábito y categoría (en el prototipo van apagados porque cada dispositivo pinta los suyos).
+- Fotos: solo de Paula o con derechos comprobados; en el prototipo son huecos «Tu foto».
+
+## Componentes
+
+Fila de lista (con/sin check), check circular o cuadrado, tira semanal, control segmentado, nota destacada, barra de progreso, botón principal fijo abajo (uno por pantalla), enlace de texto, tarjeta de enlace, barra de descanso, aviso con «Deshacer», barra de pestañas, hueco de foto.
+
+## Cambios respecto al manual (y por qué)
+
+1. Listas antes que tarjetas: los bloques de color grandes pasan a filas con punto de color.
+2. Un botón principal, siempre abajo, al alcance del pulgar.
+3. Sesión de entreno: series rellenas con la última vez y «Última vez» debajo; marcar arranca el descanso como barra fija.
+4. Cambio de planes con antes → después por elemento, desmarcable, y «Deshacer».
+5. Año deportivo: rejilla deslizable en horizontal (53 semanas no caben legibles en un iPhone).
+6. Un color = un significado (en el manual el azul era «superior» y «natación»).
+7. Sin etiquetas en mayúsculas sobre los títulos, salvo la fecha en Hoy.
+8. La inteligencia queda detrás: «¿Cambian tus planes?» es una fila de Hoy.
+
+## Pantallas del prototipo (26)
+
+Hoy, Tarea, Cambio de planes, Agenda día/semana/mes, Mis entrenos, Sesión activa, Entreno terminado, Historial mes, Año deportivo, Calistenia, Mi alimentación, Menú semanal, Recetario, Receta, Lista de la compra, Modo cocina, Mi vida, Mi libretita, Nota, Objetivos, Hábitos y bienestar, Ahorros y gastos, Wishlist, Hoy en oscuro.
