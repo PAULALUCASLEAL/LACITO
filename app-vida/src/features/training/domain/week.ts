@@ -1,7 +1,8 @@
 import { addDays, type LocalDate } from '@/core/dates';
 
 export type PlanEntry = { id: string; weekday: number; templateId: string; name: string; minutes: number | null };
-export type CompletedSession = { id: string; templateId: string | null; localDate: LocalDate };
+/** `logged` is true when the session was recorded set by set, false for a quick tick. */
+export type CompletedSession = { id: string; templateId: string | null; localDate: LocalDate; logged?: boolean };
 
 export type WeekItem = {
   entryId: string;
@@ -10,6 +11,7 @@ export type WeekItem = {
   minutes: number | null;
   /** Id of the session that completed it, if any. Planned and performed stay separate. */
   sessionId: string | null;
+  logged: boolean;
 };
 
 export type WeekDay = { date: LocalDate; weekday: number; items: WeekItem[] };
@@ -38,7 +40,7 @@ export function buildTrainingWeek(
         if (session) used.add(session.id);
         planned += 1;
         if (session) done += 1;
-        return { entryId: p.id, templateId: p.templateId, name: p.name, minutes: p.minutes, sessionId: session?.id ?? null };
+        return { entryId: p.id, templateId: p.templateId, name: p.name, minutes: p.minutes, sessionId: session?.id ?? null, logged: !!session?.logged };
       });
     days.push({ date, weekday, items });
   }

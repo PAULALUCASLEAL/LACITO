@@ -233,3 +233,13 @@ RLS activado en todas las tablas. Patrón:
 ## Correspondencia con la lista solicitada
 
 Todas las entidades pedidas en el brief están cubiertas (`Users` … `AuditLogs`). Añadidas por necesidad del diseño: `body_measurements`, `event_dependencies`, `event_reminders`, `workout_template_versions`, `recipe_versions`, `recipe_category_links`, `recipe_substitutions`, `recipe_pairings`, `food_log_items`, `progression_suggestions`, `mobility_measurements`, `cycle_logs`, `import_batches`, `sync_outbox`, `sync_state`.
+
+## Implementado en SQLite local (a 2026-12-28)
+
+Migraciones 1–3 de `src/core/db/migrations.ts`:
+
+- `user_preferences`, `workout_templates`, `weekly_plan_entries`, `workout_sessions` (estado `in_progress` o `completed`, `started_at`, `completed_at`, instantánea `template_name`).
+- `tasks` (`parent_id` para subtareas, `notes`), `event_types`, `calendar_events` (`details_json` con los datos propios del tipo).
+- `exercises`, `workout_template_exercises` (`target_sets`, `rest_seconds`), `session_sets` (instantánea `exercise_name`, `weight_kg`, `reps`, `rir`, `completed_at`).
+
+Las series de una sesión se crean al empezarla con los valores de la última vez; nunca se suben solas. Un récord exige historial previo del ejercicio.

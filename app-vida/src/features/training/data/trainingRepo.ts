@@ -14,11 +14,12 @@ export async function listPlan(db: SQLiteDatabase): Promise<PlanEntry[]> {
 }
 
 export async function listSessionsOfWeek(db: SQLiteDatabase, monday: LocalDate): Promise<CompletedSession[]> {
-  return db.getAllAsync<CompletedSession>(
-    `SELECT id, template_id AS templateId, local_date AS localDate FROM workout_sessions
-     WHERE deleted_at IS NULL AND local_date BETWEEN ? AND ? ORDER BY completed_at`,
+  const rows = await db.getAllAsync<{ id: string; templateId: string | null; localDate: LocalDate; startedAt: string | null }>(
+    `SELECT id, template_id AS templateId, local_date AS localDate, started_at AS startedAt FROM workout_sessions
+     WHERE deleted_at IS NULL AND status = 'completed' AND local_date BETWEEN ? AND ? ORDER BY completed_at`,
     [monday, addDays(monday, 6)],
   );
+  return rows.map((r) => ({ id: r.id, templateId: r.templateId, localDate: r.localDate, logged: r.startedAt !== null }));
 }
 
 export async function addPlannedWorkout(

@@ -101,7 +101,8 @@ export function Row(p: RowProps) {
       <View style={styles.row}>
         {lead}
         <Pressable onPress={p.onPress} onLongPress={p.onLongPress} accessibilityRole="button" accessibilityLabel={p.accessibilityLabel} style={({ pressed }) => [styles.rowInner, pressed && { opacity: 0.55 }]}>
-          <Text numberOfLines={1} style={[styles.rowTitle, { color: p.muted ? theme.ink2 : theme.ink, textDecorationLine: p.strike ? 'line-through' : 'none' }]}>{p.title}</Text>
+          {p.label ? <Text style={[styles.rowLabel, { color: theme.ink2 }]}>{p.label}</Text> : null}
+          <Text numberOfLines={1} style={[styles.rowTitle, { color: p.muted ? theme.ink2 : theme.ink, fontWeight: p.bold ? '600' : '400', textDecorationLine: p.strike ? 'line-through' : 'none' }]}>{p.title}</Text>
           {p.right ? <Text style={[styles.rowRight, { color: theme.ink2 }]}>{p.right}</Text> : null}
           {p.chevron ? <Text style={{ color: theme.ink2, fontSize: 15 }}>›</Text> : null}
         </Pressable>

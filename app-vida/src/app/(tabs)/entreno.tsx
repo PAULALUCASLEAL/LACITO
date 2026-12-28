@@ -6,7 +6,7 @@ import { formatWeekRange } from '@/core/dates';
 import { removePlanEntry } from '@/features/training/data/trainingRepo';
 import { useTrainingWeek } from '@/features/training/data/useTrainingWeek';
 import { WEEKDAY_SHORT } from '@/features/training/domain/week';
-import { Check, PrimaryButton, Row, Screen, Title } from '@/ui/components';
+import { Check, PrimaryButton, Row, Screen, Section, Title } from '@/ui/components';
 
 export default function TrainingScreen() {
   const router = useRouter();
@@ -38,14 +38,22 @@ export default function TrainingScreen() {
             bold={day.date === today && !item.sessionId}
             muted={!!item.sessionId}
             right={item.minutes ? `${item.minutes} min` : undefined}
-            onPress={() => void toggle(day.date, item)}
+            leadChecked={!!item.sessionId}
+            leadLabel={`Hecho: ${label}, ${item.name}`}
+            onLeadPress={() => {
+              // A session recorded set by set is opened, not silently undone.
+              if (item.sessionId && item.logged) router.push({ pathname: '/resumen/[id]', params: { id: item.sessionId } });
+              else void toggle(day.date, item);
+            }}
+            chevron
+            onPress={() => router.push({ pathname: '/rutina/[id]', params: { id: item.templateId, date: day.date } })}
             onLongPress={() => confirmRemove(item.entryId, item.name)}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: !!item.sessionId }}
-            accessibilityLabel={`${label}, ${item.name}`}
+            accessibilityLabel={`Abrir ${label}, ${item.name}`}
           />
         ));
       })}
+      <Section>Progreso</Section>
+      <Row title="Historial" chevron onPress={() => router.push('/historial')} />
     </Screen>
   );
 }
