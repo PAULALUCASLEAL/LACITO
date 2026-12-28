@@ -5,11 +5,10 @@ import { useSQLiteContext } from 'expo-sqlite';
 
 import { isValidLocalDate, toLocalDate } from '@/core/dates';
 import {
-  addTemplateExercise, findSessionInProgress, getTemplate, listTemplateExercises, removeTemplateExercise, setTargetSets, startSession,
+  findSessionInProgress, getTemplate, listTemplateExercises, removeTemplateExercise, setTargetSets, startSession,
   type Template, type TemplateExercise,
 } from '@/features/training/data/sessionRepo';
-import { cleanTitle } from '@/features/tasks/domain/tasks';
-import { BackButton, InlineAdd, PrimaryButton, Screen, Section, Title } from '@/ui/components';
+import { BackButton, PrimaryButton, Row, Screen, Section, Title } from '@/ui/components';
 import { useTheme } from '@/ui/theme/ThemeProvider';
 import { font, space, touch } from '@/ui/theme/tokens';
 
@@ -74,13 +73,7 @@ export default function RoutineScreen() {
           </Pressable>
         </View>
       ))}
-      <InlineAdd
-        placeholder="Nuevo ejercicio"
-        onSubmit={(text) => {
-          const name = cleanTitle(text);
-          if (name) void addTemplateExercise(db, template.id, name).then(reload);
-        }}
-      />
+      <Row title="Añadir ejercicio" lead={<Text style={{ width: 22, textAlign: 'center', color: theme.ink2, fontSize: 18 }}>+</Text>} muted onPress={() => router.push({ pathname: '/ejercicios', params: { template: template.id } })} />
     </Screen>
   );
 }

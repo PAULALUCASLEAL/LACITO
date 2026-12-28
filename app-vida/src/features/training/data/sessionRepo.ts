@@ -60,6 +60,12 @@ export async function addTemplateExercise(db: SQLiteDatabase, templateId: string
   });
 }
 
+/** Names of every exercise the person has used or created. */
+export async function listExerciseNames(db: SQLiteDatabase): Promise<string[]> {
+  const rows = await db.getAllAsync<{ name: string }>('SELECT name FROM exercises WHERE deleted_at IS NULL ORDER BY name COLLATE NOCASE');
+  return rows.map((r) => r.name);
+}
+
 export async function setTargetSets(db: SQLiteDatabase, templateExerciseId: string, targetSets: number): Promise<void> {
   await db.runAsync('UPDATE workout_template_exercises SET target_sets = ?, updated_at = ? WHERE id = ?', [
     Math.min(20, Math.max(1, targetSets)),
