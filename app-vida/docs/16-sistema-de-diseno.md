@@ -33,6 +33,7 @@ Referencias: 12 capturas de Notas y Recordatorios de Apple «aesthetic». PDF co
 - Fondo blanco `#FFFFFF`, tinta `#2B2B2D`, secundario `#8A8A8E`, acento texto `#C7798A`. Oscuro: negro `#000000`, barras `#2C2C2E`, tinta `#F2F2F7`.
 - Emojis de Apple activados; Paula los elige.
 - Revisión posterior de Paula: solo versión blanca; paleta limitada a gris `#F0F0F2`, rosa muy pastel `#FBE9EC` y amarillo muy pastel `#FBF5DD`; hecho = círculo rosa `#F8D5DB`; sin fichas grandes de color en «Mi vida» (lista normal); barra inferior en píldora solo con texto, sin iconos; letra del sistema sin redondear. Figura corporal rosa/amarilla en Entreno: en prueba.
+- Última revisión de Paula: tamaños más compactos (título 26, texto 15); agenda semanal con bloques translúcidos y filo de color; acabado sobrio «de lujo»: botón principal y día seleccionado en negro tinta `#1C1C1E`, más aire, sin barra de emojis. En la maqueta los emojis están desactivados porque fuera de Apple no se ven como los de iPhone; en la app real serían los nativos y Paula decide si se usan.
 
 ## Los 5 diseños anteriores (descartados salvo que Paula diga lo contrario)
 
