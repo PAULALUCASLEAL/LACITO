@@ -3,17 +3,20 @@ import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 
-import { addDays, addMonths, dayOfMonth, firstOfMonth, formatMonthYear, formatShortDate, mondayOf, toLocalDate, type LocalDate } from '@/core/dates';
+import { addDays, addMonths, dayOfMonth, firstOfMonth, formatMonthYear, formatShortDate, formatWeekRange, mondayOf, toLocalDate, type LocalDate } from '@/core/dates';
 import { deleteEvent } from '@/features/agenda/data/agendaRepo';
 import { useAgenda } from '@/features/agenda/data/useAgenda';
 import { eventsOn, eventTitle } from '@/features/agenda/domain/events';
+import { layoutWeek } from '@/features/agenda/domain/weekLayout';
 import { EventRow } from '@/features/agenda/ui/EventRow';
+import { WeekGrid } from '@/features/agenda/ui/WeekGrid';
 import { Empty, PrimaryButton, Screen, Section, Segmented, Title } from '@/ui/components';
 import { MonthGrid } from '@/ui/components/MonthGrid';
 import { useTheme } from '@/ui/theme/ThemeProvider';
 
 const LETTERS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'] as const;
-const VIEWS = [{ value: 'day', label: 'Día' }, { value: 'month', label: 'Mes' }] as const;
+type View_ = 'day' | 'week' | 'month';
+const VIEWS = [{ value: 'day', label: 'Día' }, { value: 'week', label: 'Semana' }, { value: 'month', label: 'Mes' }] as const;
 
 export default function AgendaScreen() {
   const { theme } = useTheme();
@@ -21,12 +24,12 @@ export default function AgendaScreen() {
   const db = useSQLiteContext();
   const [today] = useState<LocalDate>(() => toLocalDate(new Date()));
   const [selected, setSelected] = useState<LocalDate>(today);
-  const [view, setView] = useState<'day' | 'month'>('day');
+  const [view, setView] = useState<View_>('day');
   const [month, setMonth] = useState<LocalDate>(firstOfMonth(today));
 
   const monday = mondayOf(selected);
-  const from = view === 'day' ? monday : month;
-  const to = view === 'day' ? addDays(monday, 6) : addDays(addMonths(month, 1), -1);
+  const from = view === 'month' ? month : monday;
+  const to = view === 'month' ? addDays(addMonths(month, 1), -1) : addDays(monday, 6);
   const { events, typeOf, reload } = useAgenda(from, to);
   const dayEvents = eventsOn(events, selected);
 
@@ -40,7 +43,7 @@ export default function AgendaScreen() {
 
   return (
     <Screen footer={<PrimaryButton label="Nuevo evento" onPress={() => router.push({ pathname: '/evento-nuevo', params: { date: selected } })} />}>
-      <Title>{view === 'day' ? 'Agenda' : formatMonthYear(month)}</Title>
+      <Title>{view === 'day' ? 'Agenda' : view === 'week' ? formatWeekRange(monday) : formatMonthYear(month)}</Title>
       <Segmented options={VIEWS} value={view} onChange={setView} />
       {view === 'day' ? (
         <View style={styles.strip}>
@@ -61,6 +64,28 @@ export default function AgendaScreen() {
             );
           })}
         </View>
+      ) : view === 'week' ? (
+        <>
+          <View style={styles.monthNav}>
+            <Pressable onPress={() => setSelected(addDays(selected, -7))} accessibilityRole="button" accessibilityLabel="Semana anterior" hitSlop={10} style={styles.arrow}>
+              <Text style={{ fontSize: 20, color: theme.ink }}>‹</Text>
+            </Pressable>
+            <Pressable onPress={() => setSelected(addDays(selected, 7))} accessibilityRole="button" accessibilityLabel="Semana siguiente" hitSlop={10} style={styles.arrow}>
+              <Text style={{ fontSize: 20, color: theme.ink }}>›</Text>
+            </Pressable>
+          </View>
+          <WeekGrid
+            layout={layoutWeek(monday, events)}
+            today={today}
+            selected={selected}
+            typeOf={typeOf}
+            onSelectDay={(date) => {
+              setSelected(date);
+              setView('day');
+            }}
+            onLongPressEvent={(e) => confirmDelete(e.id, eventTitle(e, typeOf(e)))}
+          />
+        </>
       ) : (
         <>
           <View style={styles.monthNav}>
@@ -74,11 +99,15 @@ export default function AgendaScreen() {
           <MonthGrid month={month} selected={selected} today={today} onSelect={setSelected} dots={dots} />
         </>
       )}
-      <Section>{formatShortDate(selected)}</Section>
-      {dayEvents.length === 0 ? <Empty>Sin eventos</Empty> : null}
-      {dayEvents.map((e) => (
-        <EventRow key={e.id} event={e} type={typeOf(e)} onLongPress={() => confirmDelete(e.id, eventTitle(e, typeOf(e)))} />
-      ))}
+      {view !== 'week' ? (
+        <>
+        <Section>{formatShortDate(selected)}</Section>
+          {dayEvents.length === 0 ? <Empty>Sin eventos</Empty> : null}
+          {dayEvents.map((e) => (
+            <EventRow key={e.id} event={e} type={typeOf(e)} onLongPress={() => confirmDelete(e.id, eventTitle(e, typeOf(e)))} />
+          ))}
+        </>
+      ) : null}
     </Screen>
   );
 }
