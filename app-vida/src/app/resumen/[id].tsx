@@ -38,7 +38,7 @@ export default function SummaryScreen() {
 
   const caption = [
     formatShortDate(header.localDate),
-    summary.minutes !== null ? `${summary.minutes} min` : null,
+    summary.minutes !== null && summary.minutes >= 1 ? `${summary.minutes} min` : null,
     summary.totalSets > 0 ? `${summary.doneSets} de ${summary.totalSets} series` : null,
     summary.records > 0 ? `${summary.records} ${summary.records === 1 ? 'récord' : 'récords'}` : null,
   ].filter(Boolean).join(' · ');
